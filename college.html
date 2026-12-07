@@ -821,15 +821,18 @@ async function loadLiveNotices() {
       return;
     }
 
-    board.innerHTML = notices.map(item => {
-      return `<span>📢 ${item.notice} &nbsp; | &nbsp; ${item.date}</span>`;
-    }).join("");
+   
+board.innerHTML = notices.map(item => {
+  const d = new Date(item.date);
 
-  } catch (error) {
-    console.error("Notice Board Error:", error);
-    board.innerHTML = "<span>⚠️ Unable to Load Notices</span>";
-  }
-}
+  const formattedDate =
+    String(d.getDate()).padStart(2, "0") + "-" +
+    String(d.getMonth() + 1).padStart(2, "0") + "-" +
+    d.getFullYear();
+
+  return `<span>📢 ${item.notice} &nbsp; | &nbsp; ${formattedDate}</span>`;
+}).join("");
+
 
 document.addEventListener("DOMContentLoaded", loadLiveNotices);
 </script>
