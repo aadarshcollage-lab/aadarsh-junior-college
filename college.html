@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AADARSH JUNIOR COLLEGE | Srikakulam</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f7fb;
+  color: #26364a;
+}
+
+header {
+  background: white;
+  padding: 16px 7%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 12px #0001;
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: white;
+}
+
+header h1 {
+  color: #102746;
+  font-size: 23px;
+}
+
+header p {
+  color: #b58b2b;
+  font-size: 12px;
+  margin-top: 6px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav {
+  background: #102746;
+  padding: 16px 7%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #e5bd60;
+}
+
+.hero {
+  min-height: 480px;
+  background:
+    linear-gradient(#071b35a8,#071b35b8),
+    url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600');
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 40px 20px;
+}
+
+.hero h2 {
+  font-size: clamp(30px,5vw,52px);
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  background: #d5a83c;
+  color: #102746;
+  padding: 14px 28px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 65px 8%;
+  text-align: center;
+}
+
+.section-title {
+  color: #102746;
+  font-size: 30px;
+  margin-bottom: 22px;
+}
+
+.about p {
+  max-width: 850px;
+  margin: auto;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.course-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.course-card {
+  background: white;
+  padding: 35px 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #00000012;
+  border-bottom: 4px solid #d5a83c;
+}
+
+.course-card h3 {
+  color: #102746;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.admission {
+  background: #102746;
+  color: white;
+}
+
+.admission h2 {
+  color: white;
+}
+
+.contact {
+  background: white;
+}
+
+footer {
+  background: #081b32;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  line-height: 1.8;
+}
+
+@media(max-width:600px) {
+  header h1 { font-size: 17px; }
+  nav { gap: 15px; }
+  nav a { font-size: 12px; }
+  .hero { min-height: 390px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img class="logo"
+  src="https://drive.google.com/thumbnail?id=1hZv-8FheVOOqJkCd2-tJeLsAjuJxSi8k&sz=w500"
+  alt="College Logo">
+
+  <div>
+    <h1>AADARSH JUNIOR COLLEGE</h1>
+    <p>QUALITY EDUCATION • BRIGHT FUTURE</p>
+    <p>SRIKAKULAM, ANDHRA PRADESH</p>
+  </div>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#courses">COURSES</a>
+  <a href="#admissions">ADMISSIONS</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+
+<div class="hero" id="home">
+  <div>
+    <h2>WELCOME TO AADARSH JUNIOR COLLEGE</h2>
+    <p>Building Knowledge. Inspiring Excellence.<br>
+    Shaping Tomorrow's Leaders.</p>
+    <a href="#admissions" class="btn">ENQUIRE FOR ADMISSIONS</a>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <h2 class="section-title">ABOUT OUR COLLEGE</h2>
+  <p>
+    Welcome to Aadarsh Junior College, Srikakulam.
+    We are committed to providing quality education,
+    academic excellence and a supportive learning
+    environment that empowers students to achieve
+    their dreams and build a bright future.
+  </p>
+</section>
+
+<section id="courses">
+  <h2 class="section-title">OUR COURSES</h2>
+
+  <div class="course-container">
+    <div class="course-card">
+      <h3>M.P.C</h3>
+      <p>Mathematics • Physics • Chemistry</p>
+      <p>Building a strong foundation for Engineering
+      and other competitive examinations.</p>
+    </div>
+
+    <div class="course-card">
+      <h3>BI.P.C</h3>
+      <p>Biology • Physics • Chemistry</p>
+      <p>Preparing students for Medical and
+      Life Science career opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<section class="admission" id="admissions">
+  <h2 class="section-title">ADMISSIONS OPEN</h2>
+  <p>Take the first step towards your bright future.</p>
+  <a href="tel:7305016139" class="btn">CONTACT FOR ADMISSIONS</a>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">CONTACT US</h2>
+  <p><b>AADARSH JUNIOR COLLEGE</b></p>
+  <p>80 Feet Road, Srikakulam, Andhra Pradesh</p>
+  <p>Phone: 7305016139 / 7075088016</p>
+  <p>Email: aadarshcollage@gmail.com</p>
+</section>
+
+<footer>
+  <p>© 2026 AADARSH JUNIOR COLLEGE</p>
+  <p>QUALITY EDUCATION • BRIGHT FUTURE</p>
+</footer>
+
+</body>
+</html>
