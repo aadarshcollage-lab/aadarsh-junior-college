@@ -821,7 +821,6 @@ async function loadLiveNotices() {
       board.innerHTML = "<span>📢 No Latest Announcements</span>";
       return;
     }
-
     board.innerHTML = notices.map(item => {
       const d = new Date(item.date);
 
