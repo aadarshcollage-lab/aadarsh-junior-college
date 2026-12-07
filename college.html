@@ -315,6 +315,44 @@ nav a {
   white-space: nowrap;
 }
 }
+  
+/* ASTRE PROFESSIONAL NAVIGATION */
+
+nav {
+  align-items: center;
+  min-height: 58px;
+}
+
+nav a {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+nav a:not(.astre-nav-btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: #e5bd60;
+  transition: width 0.3s ease;
+}
+
+nav a:not(.astre-nav-btn):hover::after {
+  width: 100%;
+}
+
+nav .astre-nav-btn {
+  padding: 11px 22px;
+  box-shadow: 0 3px 12px rgba(213,168,60,0.25);
+}
+
+nav .astre-nav-btn:hover {
+  background: linear-gradient(135deg, #f5d77b, #ffffff);
+  color: #102746 !important;
+}
+
 footer {
   background: #102746;
   color: white;
