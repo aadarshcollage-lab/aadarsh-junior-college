@@ -531,6 +531,75 @@ footer p:hover {
   }
 }
 
+/* COLLEGE NOTICE BOARD */
+
+.college-notice {
+  display: flex;
+  align-items: center;
+  background: #102746;
+  color: white;
+  min-height: 52px;
+  overflow: hidden;
+  border-bottom: 3px solid #d5a83c;
+}
+
+.notice-title {
+  background: linear-gradient(135deg, #d5a83c, #f5d77b);
+  color: #102746;
+  font-weight: 800;
+  padding: 16px 22px;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.notice-content {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.notice-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 65px;
+  padding-left: 100%;
+  animation: collegeNoticeMove 22s linear infinite;
+}
+
+.notice-scroll span {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+}
+
+.notice-content:hover .notice-scroll {
+  animation-play-state: paused;
+}
+
+@keyframes collegeNoticeMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media(max-width:600px) {
+  .college-notice {
+    min-height: 46px;
+  }
+
+  .notice-title {
+    padding: 14px 10px;
+    font-size: 11px;
+  }
+
+  .notice-scroll span {
+    font-size: 12px;
+  }
+}
+
 </style>
 </head>
 
@@ -547,8 +616,6 @@ footer p:hover {
     <p>SRIKAKULAM, ANDHRA PRADESH</p>
   </div>
 </header>
-
-
 <nav>
   <a href="#home">HOME</a>
   <a href="#about">ABOUT</a>
@@ -563,6 +630,22 @@ footer p:hover {
      ASTRE 2026
   </a>
 </nav>
+
+<!-- AADARSH COLLEGE NOTICE BOARD -->
+
+<div class="college-notice">
+  <div class="notice-title">
+    📢 LATEST ANNOUNCEMENTS
+  </div>
+
+  <div class="notice-content">
+    <div class="notice-scroll">
+      <span>🎓 ADMISSIONS OPEN – ACADEMIC YEAR 2026–27</span>
+      <span>🏆 ASTRE 2026 – IDENTIFY TALENT • INSPIRE EXCELLENCE</span>
+      <span>📚 QUALITY EDUCATION • BRIGHT FUTURE</span>
+    </div>
+  </div>
+</div>
 
 
 <!-- ASTRE 2026 POPUP -->
