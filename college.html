@@ -333,6 +333,41 @@ footer p {
 footer p:hover {
   color: #d5a83c;
 }
+  /* WHATSAPP FLOATING BUTTON */
+
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 25px;
+  right: 25px;
+  background: #25D366;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 32px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  background: #128C7E;
+  transform: scale(1.1);
+}
+
+@media(max-width:600px) {
+  .whatsapp-float {
+    width: 55px;
+    height: 55px;
+    bottom: 18px;
+    right: 18px;
+  }
+}
 </style>
 </head>
 
@@ -416,6 +451,13 @@ footer p:hover {
   <p>© 2026 AADARSH JUNIOR COLLEGE</p>
   <p>QUALITY EDUCATION • BRIGHT FUTURE</p>
 </footer>
-
+<!-- WHATSAPP ENQUIRY BUTTON -->
+<a href="https://wa.me/917305016139?text=Hello%20Aadarsh%20Junior%20College,%20I%20want%20to%20know%20about%20admissions."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener"
+   aria-label="Enquire on WhatsApp">
+  <span>☏</span>
+</a>
 </body>
 </html>
