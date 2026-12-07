@@ -803,40 +803,7 @@ function closeAstrePopup() {
 </script>
   
 <script>
-const NOTICE_API_URL = "https://script.google.com/macros/s/AKfycbwAaDsfvolBaDpvK3I1W79kJJevUTnDCXLsRpsU2Vn_YX5LoDiCn_tkMOjFAXk43h6i/exec";
 
-async function loadLiveNotices() {
-  const board = document.getElementById("liveNoticeBoard");
-
-  if (!board) return;
-
-  try {
-    const response = await fetch(NOTICE_API_URL);
-    if (!response.ok) throw new Error("API Error");
-
-    const notices = await response.json();
-
-    if (!Array.isArray(notices) || notices.length === 0) {
-      board.innerHTML = "<span>📢 No Latest Announcements</span>";
-      return;
-    }
-
-   
-board.innerHTML = notices.map(item => {
-  const d = new Date(item.date);
-
-  const formattedDate =
-    String(d.getDate()).padStart(2, "0") + "-" +
-    String(d.getMonth() + 1).padStart(2, "0") + "-" +
-    d.getFullYear();
-
-  return `<span>📢 ${item.notice} &nbsp; | &nbsp; ${formattedDate}</span>`;
-}).join("");
-
-
-document.addEventListener("DOMContentLoaded", loadLiveNotices);
-</script>
-  
 <script>
 const NOTICE_API_URL = "https://script.google.com/macros/s/AKfycbwAaDsfvolBaDpvK3I1W79kJJevUTnDCXLsRpsU2Vn_YX5LoDiCn_tkMOjFAXk43h6i/exec";
 
@@ -850,18 +817,25 @@ async function loadLiveNotices() {
 
     const notices = await response.json();
 
-    if (!notices.length) {
-      board.innerHTML = "<span>No Latest Announcements</span>";
+    if (!Array.isArray(notices) || notices.length === 0) {
+      board.innerHTML = "<span>📢 No Latest Announcements</span>";
       return;
     }
 
-    board.innerHTML = notices.map(item =>
-      `<span>📢 ${item.notice} | ${item.date}</span>`
-    ).join("");
+    board.innerHTML = notices.map(item => {
+      const d = new Date(item.date);
+
+      const formattedDate =
+        String(d.getDate()).padStart(2, "0") + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        d.getFullYear();
+
+      return `<span>📢 ${item.notice} &nbsp; | &nbsp; ${formattedDate}</span>`;
+    }).join("");
 
   } catch (error) {
     console.error("Notice Board Error:", error);
-    board.innerHTML = "<span>Unable to Load Notices</span>";
+    board.innerHTML = "<span>⚠️ Unable to Load Notices</span>";
   }
 }
 
