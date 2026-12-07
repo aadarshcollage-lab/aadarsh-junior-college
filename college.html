@@ -71,45 +71,39 @@ nav a:hover {
 
 
 
-.hero {
-  min-height: 250px !important;
 
-  background:
+.hero {
+  height: 430px !important;
+  min-height: 0 !important;
+  width: 100%;
+  box-sizing: border-box;
+
+  background-image:
     linear-gradient(
       rgba(7,27,53,0.30),
       rgba(7,27,53,0.48)
     ),
     url('college-building.webp.webp');
 
-  background-position: center center;
   background-size: cover;
+  background-position: center center;
   background-repeat: no-repeat;
 
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   color: white;
   padding: 30px 20px;
-}
-
-.hero h2 {
-  font-size: clamp(28px,5vw,48px);
-  margin-bottom: 18px;
-}
-
-.hero p {
-  font-size: 18px;
-  line-height: 1.7;
+  overflow: hidden;
 }
 
 @media(max-width:600px) {
   .hero {
-    min-height: 340px;
-    padding: 25px 15px;
-    background-position: center center;
+    height: 340px !important;
   }
+}
+
 
   .hero h2 {
     font-size: 28px;
