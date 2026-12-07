@@ -4,8 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AADARSH JUNIOR COLLEGE | Srikakulam</title>
+<title>
+AADARSH JUNIOR COLLEGE | Srikakulam</title>
+<meta name="description" content="AADARSH JUNIOR COLLEGE, Srikakulam offers quality Intermediate education in MPC and BiPC. Quality Education • Bright Future.">
 
+<meta name="keywords" content="Aadarsh Junior College, Srikakulam, MPC, BiPC, Intermediate College">
+
+<meta name="author" content="AADARSH JUNIOR COLLEGE">
+  <link rel="icon"
+href="https://drive.google.com/thumbnail?id=1hZv-8FheVOOqJkCd2-tJeLsAjuJxSi8k&sz=w100">
 <style>
 * {
   margin: 0;
@@ -13,7 +20,14 @@
   box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
+html {
+  scroll-behavior: smooth;
+}
 
+section,
+.hero {
+  scroll-margin-top: 75px;
+}
 body {
   background: #f5f7fb;
   color: #26364a;
@@ -40,7 +54,15 @@ header h1 {
   color: #102746;
   font-size: 23px;
 }
+header {
+  border-bottom: 3px solid #d5a83c;
+}
 
+.logo {
+  border: 2px solid #d5a83c;
+  padding: 3px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
 header p {
   color: #b58b2b;
   font-size: 12px;
@@ -68,7 +90,22 @@ nav a {
 nav a:hover {
   color: #e5bd60;
 }
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+}
 
+nav a {
+  transition: all 0.3s ease;
+  padding: 5px 0;
+}
+
+nav a:hover {
+  color: #e5bd60;
+  transform: translateY(-2px);
+}
 .hero {
   min-height: 520px;
 
@@ -142,7 +179,31 @@ section {
   line-height: 1.9;
   font-size: 16px;
 }
+.about {
+  background: white;
+  padding: 75px 8%;
+}
 
+.about .section-title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 12px;
+}
+
+.about .section-title::after {
+  content: "";
+  position: absolute;
+  width: 65px;
+  height: 3px;
+  background: #d5a83c;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.about p {
+  color: #475569;
+}
 .course-container {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
@@ -157,7 +218,15 @@ section {
   box-shadow: 0 5px 20px #00000012;
   border-bottom: 4px solid #d5a83c;
 }
+.course-card {
+  transition: all 0.3s ease;
+}
 
+.course-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+  border-bottom-color: #102746;
+}
 .course-card h3 {
   color: #102746;
   font-size: 24px;
@@ -172,41 +241,80 @@ section {
 .admission h2 {
   color: white;
 }
+.admission {
+  background: linear-gradient(135deg, #102746, #1c426b);
+  padding: 75px 20px;
+}
 
+.admission h2 {
+  color: #e5bd60;
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.admission p {
+  font-size: 18px;
+  line-height: 1.7;
+}
 .contact {
   background: white;
 }
 @media(max-width:600px) {
-  header h1 { font-size: 17px; }
-  nav { gap: 15px; }
-  nav a { font-size: 12px; }
-  .hero { min-height: 390px; }
-}
-.contact {
-  background: #eef2f7;
-  padding: 65px 20px;
-  text-align: center;
+
+  header {
+    padding: 12px 4%;
+    gap: 10px;
+  }
+
+  .logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  header h1 {
+    font-size: 16px;
+  }
+
+  header p {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  nav {
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 390px;
+  }
+
+  .contact {
+    padding: 45px 15px;
+  }
+
+  .contact .section-title {
+    font-size: 26px;
+  }
+
+  .contact p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+nav {
+  padding: 14px 10px;
+  gap: 12px 18px;
+  justify-content: center;
 }
 
-.contact .section-title {
-  color: #102746;
-  font-size: 32px;
-  font-weight: bold;
-  margin-bottom: 28px;
+nav a {
+  font-size: 12px;
+  white-space: nowrap;
 }
-
-.contact p {
-  color: #334155;
-  font-size: 16px;
-  line-height: 2;
-  margin: 8px 0;
 }
-
-.contact p b {
-  color: #b58b2b;
-  font-size: 21px;
-}
-
 footer {
   background: #102746;
   color: white;
