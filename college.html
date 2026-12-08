@@ -731,6 +731,41 @@ footer p:hover {
   color: #ffffff;
   transform: translateY(-2px);
 }
+  /* ASTRE PREMIUM TYPING ANIMATION */
+
+.astre-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 3px;
+}
+
+.astre-typing-dots span {
+  width: 7px;
+  height: 7px;
+  background: #d5a83c;
+  border-radius: 50%;
+  animation: astreTyping 1.2s infinite ease-in-out;
+}
+
+.astre-typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.astre-typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes astreTyping {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
 </style>
 </head>
 
