@@ -1220,9 +1220,12 @@ document.addEventListener("DOMContentLoaded", function() {
     busy = true;
     send.disabled = true;
 
-    const loading = addMessage(
-      "ASTRE Assistant is typing...", "bot"
-    );
+   const loading = addMessage(
+  '<span class="astre-typing-dots">' +
+  '<span></span><span></span><span></span>' +
+  '</span>',
+  "bot"
+);
 
     const callbackName =
       "astreCallback_" + Date.now() + "_" +
