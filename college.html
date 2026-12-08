@@ -993,6 +993,7 @@ document.addEventListener("DOMContentLoaded", loadLiveNotices);
 
 <!-- END ASTRE CHATBOT -->
 
+
 <script>
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -1000,53 +1001,32 @@ document.addEventListener("DOMContentLoaded", function() {
   const chatWindow = document.getElementById("astreChatWindow");
   const closeButton = document.getElementById("astreChatClose");
 
-  if (!chatButton || !chatWindow || !closeButton) return;
+  const input = document.getElementById("astreChatInput");
+  const send = document.getElementById("astreChatSend");
+  const messages = document.getElementById("astreChatMessages");
+
+  const API_URL = "https://script.google.com/macros/s/AKfycbwfAU69UL2IjwHDHzmRZp0IFUPOAXmEmH5HTCsKAeTwh6YI41mrfma3Eyi7p_xTcVDX/exec";
 
   // OPEN CHAT
-  chatButton.addEventListener("click", function() {
-    chatWindow.style.display = "block";
-    chatButton.style.display = "none";
-  });
-
-  // CLOSE CHAT
-  closeButton.addEventListener("click", function() {
-    chatWindow.style.display = "none";
-    chatButton.style.display = "block";
-  });
-
-});
-</script>
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-
-  const input = document.getElementById("astreChatInput");
-  const send = document.getElementById("astreChatSend");
-  const messages = document.getElementById("astreChatMessages");
-
-  if (!input || !send || !messages) return;
-
-  function addMessage(text, type) {
-    const msg = document.createElement("div");
-    msg.className = "astre-chat-msg";
-    msg.style.marginLeft = type === "user" ? "auto" : "0";
-    msg.style.background = type === "user" ? "#e4edf9" : "#ffffff";
-    msg.textContent = text;
-    messages.appendChild(msg);
-    messages.scrollTop = messages.scrollHeight;
+  if (chatButton && chatWindow) {
+    chatButton.addEventListener("click", function() {
+      chatWindow.style.display = "block";
+      chatButton.style.display = "none";
+    });
   }
 
- 
-<script>
-(function() {
+  // CLOSE CHAT
+  if (closeButton && chatWindow) {
+    closeButton.addEventListener("click", function() {
+      chatWindow.style.display = "none";
+      if (chatButton) chatButton.style.display = "block";
+    });
+  }
 
-  const API_URL = "https://script.google.com/macros/s/AKfycbwfAU69UL2IjwHDHzrMZp0IFUPOAXmEmH5HTCsKAeTwh6YI41mrfma3Eyi7p_xTcVDX/exec";
-
-  const input = document.getElementById("astreChatInput");
-  const send = document.getElementById("astreChatSend");
-  const messages = document.getElementById("astreChatMessages");
-
-  if (!input || !send || !messages) return;
+  if (!input || !send || !messages) {
+    console.error("ASTRE Chatbot elements missing!");
+    return;
+  }
 
   let history = [];
   let busy = false;
@@ -1074,7 +1054,9 @@ document.addEventListener("DOMContentLoaded", function() {
     busy = true;
     send.disabled = true;
 
-    const loading = addMessage("ASTRE Assistant is typing...", "bot");
+    const loading = addMessage(
+      "ASTRE Assistant is typing...", "bot"
+    );
 
     const callbackName =
       "astreCallback_" + Date.now() + "_" +
@@ -1082,15 +1064,17 @@ document.addEventListener("DOMContentLoaded", function() {
 
     const script = document.createElement("script");
 
-    const previousHistory = history.slice(-6);
-
     const params = new URLSearchParams({
       q: question,
-      history: JSON.stringify(previousHistory),
+      history: JSON.stringify(history.slice(-6)),
       callback: callbackName
     });
 
+    let finished = false;
+
     function cleanup() {
+      if (finished) return;
+      finished = true;
       delete window[callbackName];
       script.remove();
       busy = false;
@@ -1101,7 +1085,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
       loading.remove();
 
-      if (data && data.success) {
+      if (data && data.success && data.reply) {
 
         addMessage(data.reply, "bot");
 
@@ -1147,7 +1131,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   });
 
-})();
+});
 </script>
 </body>
 </html>
