@@ -656,6 +656,55 @@ footer p:hover {
   color: #d5a83c;
 }
 
+/* ASTRE PREMIUM CHAT DESIGN */
+
+.astre-chat-msg {
+  background: #ffffff;
+  color: #26364a;
+  padding: 12px 14px;
+  border-radius: 14px 14px 14px 4px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 88%;
+  box-shadow: 0 2px 7px #10274612;
+  border-left: 3px solid #d5a83c;
+}
+
+.astre-chat-msg[style*="margin-left: auto"] {
+  background: #102746 !important;
+  color: white !important;
+  border-left: none;
+  border-radius: 14px 14px 4px 14px;
+  margin-left: auto;
+}
+
+#astreChatMessages {
+  background: #f3f6fa;
+  padding: 14px;
+}
+
+/* ASTRE CHAT OPEN ANIMATION */
+
+@keyframes astreChatOpen {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#astreChatWindow {
+  transform-origin: bottom right;
+}
+
+#astreChatWindow[style*="display: block"] {
+  animation: astreChatOpen 0.3s ease-out;
+}
+
 </style>
 </head>
 
