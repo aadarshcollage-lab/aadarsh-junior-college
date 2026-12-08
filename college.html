@@ -901,7 +901,7 @@ document.addEventListener("DOMContentLoaded", loadLiveNotices);
   cursor: pointer;
 }
 
-#astreChatMessages {
+#astres {
   padding: 15px;
   height: calc(100% - 145px);
   overflow-y: auto;
@@ -1128,6 +1128,9 @@ script.onerror = function(event) {
 
   cleanup();
 };
+    script.src = API_URL + "?" + params.toString();
+
+document.body.appendChild(script);
   }
 
   send.addEventListener("click", sendMessage);
