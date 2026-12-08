@@ -629,6 +629,33 @@ footer p:hover {
   flex: 1;
   min-width: 0;
 }
+  
+.astre-chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.astre-chat-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+  padding: 3px;
+}
+
+.astre-chat-brand h3 {
+  margin: 0;
+  font-size: 16px;
+  color: white;
+}
+
+.astre-chat-brand small {
+  font-size: 10px;
+  color: #d5a83c;
+}
+
 </style>
 </head>
 
@@ -995,14 +1022,25 @@ document.addEventListener("DOMContentLoaded", loadLiveNotices);
 
 <div id="astreChatWindow">
 
-  <div class="astre-chat-header">
+ <div class="astre-chat-header">
+
+  <div class="astre-chat-brand">
+
+    <img
+      src="https://drive.google.com/thumbnail?id=1hZv-8FheVOOqJkCd2-tJeLsAjuJxSi8k&sz=w200"
+      alt="Aadarsh College Logo"
+      class="astre-chat-logo">
+
     <div>
-      <h3>ASTRE ASSISTANT 🤖</h3>
+      <h3>ASTRE ASSISTANT</h3>
       <small>● AADARSH JUNIOR COLLEGE</small>
     </div>
 
-    <button id="astreChatClose">×</button>
   </div>
+
+  <button id="astreChatClose">×</button>
+
+</div>
 
   <div id="astreChatMessages">
     <div class="astre-chat-msg">
