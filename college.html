@@ -1014,5 +1014,85 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const input = document.getElementById("astreChatInput");
+  const send = document.getElementById("astreChatSend");
+  const messages = document.getElementById("astreChatMessages");
+
+  if (!input || !send || !messages) return;
+
+  function addMessage(text, type) {
+    const msg = document.createElement("div");
+    msg.className = "astre-chat-msg";
+    msg.style.marginLeft = type === "user" ? "auto" : "0";
+    msg.style.background = type === "user" ? "#e4edf9" : "#ffffff";
+    msg.textContent = text;
+    messages.appendChild(msg);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function getReply(question) {
+
+    const q = question.toLowerCase();
+
+    if (q.includes("admission") || q.includes("join")) {
+      return "Admissions Open! 🎓 Aadarsh Junior College, Srikakulam. For admission details contact 7305016139 or 7075088016.";
+    }
+
+    if (q.includes("mpc")) {
+      return "MPC Course: Mathematics, Physics and Chemistry. For complete course details contact our college office.";
+    }
+
+    if (q.includes("bipc") || q.includes("bi.p.c")) {
+      return "BiPC Course: Biology, Physics and Chemistry. For complete course details contact our college office.";
+    }
+
+    if (q.includes("fee") || q.includes("fees")) {
+      return "For college fee details, please contact our office: 7305016139.";
+    }
+
+    if (q.includes("address") || q.includes("location")) {
+      return "AADARSH JUNIOR COLLEGE, 80 Feet Road, Srikakulam.";
+    }
+
+    if (q.includes("contact") || q.includes("phone") || q.includes("mobile")) {
+      return "Contact us: 7305016139 / 7075088016. Email: aadarshcollage@gmail.com";
+    }
+
+    if (q.includes("hello") || q.includes("hi") || q.includes("namaste")) {
+      return "Hello! 👋 Welcome to Aadarsh Junior College. How can I help you?";
+    }
+
+    return "Thank you for contacting Aadarsh Junior College! For more information, please contact 7305016139. 😊";
+  }
+
+  function sendMessage() {
+
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    addMessage(question, "user");
+
+    input.value = "";
+
+    setTimeout(function() {
+      addMessage(getReply(question), "bot");
+    }, 400);
+  }
+
+  send.addEventListener("click", sendMessage);
+
+  input.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+
+});
+</script>
 </body>
 </html>
