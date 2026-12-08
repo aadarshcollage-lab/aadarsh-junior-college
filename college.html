@@ -1033,54 +1033,106 @@ document.addEventListener("DOMContentLoaded", function() {
     messages.scrollTop = messages.scrollHeight;
   }
 
-  function getReply(question) {
+ 
+<script>
+(function() {
 
-    const q = question.toLowerCase();
+  const API_URL = "https://script.google.com/macros/s/AKfycbwfAU69UL2IjwHDHzrMZp0IFUPOAXmEmH5HTCsKAeTwh6YI41mrfma3Eyi7p_xTcVDX/exec";
 
-    if (q.includes("admission") || q.includes("join")) {
-      return "Admissions Open! 🎓 Aadarsh Junior College, Srikakulam. For admission details contact 7305016139 or 7075088016.";
-    }
+  const input = document.getElementById("astreChatInput");
+  const send = document.getElementById("astreChatSend");
+  const messages = document.getElementById("astreChatMessages");
 
-    if (q.includes("mpc")) {
-      return "MPC Course: Mathematics, Physics and Chemistry. For complete course details contact our college office.";
-    }
+  if (!input || !send || !messages) return;
 
-    if (q.includes("bipc") || q.includes("bi.p.c")) {
-      return "BiPC Course: Biology, Physics and Chemistry. For complete course details contact our college office.";
-    }
+  let history = [];
+  let busy = false;
 
-    if (q.includes("fee") || q.includes("fees")) {
-      return "For college fee details, please contact our office: 7305016139.";
-    }
-
-    if (q.includes("address") || q.includes("location")) {
-      return "AADARSH JUNIOR COLLEGE, 80 Feet Road, Srikakulam.";
-    }
-
-    if (q.includes("contact") || q.includes("phone") || q.includes("mobile")) {
-      return "Contact us: 7305016139 / 7075088016. Email: aadarshcollage@gmail.com";
-    }
-
-    if (q.includes("hello") || q.includes("hi") || q.includes("namaste")) {
-      return "Hello! 👋 Welcome to Aadarsh Junior College. How can I help you?";
-    }
-
-    return "Thank you for contacting Aadarsh Junior College! For more information, please contact 7305016139. 😊";
+  function addMessage(text, type) {
+    const msg = document.createElement("div");
+    msg.className = "astre-chat-msg";
+    msg.style.marginLeft = type === "user" ? "auto" : "0";
+    msg.style.background = type === "user" ? "#e4edf9" : "#ffffff";
+    msg.textContent = text;
+    messages.appendChild(msg);
+    messages.scrollTop = messages.scrollHeight;
+    return msg;
   }
 
   function sendMessage() {
 
     const question = input.value.trim();
 
-    if (!question) return;
+    if (!question || busy) return;
 
     addMessage(question, "user");
-
     input.value = "";
 
-    setTimeout(function() {
-      addMessage(getReply(question), "bot");
-    }, 400);
+    busy = true;
+    send.disabled = true;
+
+    const loading = addMessage("ASTRE Assistant is typing...", "bot");
+
+    const callbackName =
+      "astreCallback_" + Date.now() + "_" +
+      Math.floor(Math.random() * 10000);
+
+    const script = document.createElement("script");
+
+    const previousHistory = history.slice(-6);
+
+    const params = new URLSearchParams({
+      q: question,
+      history: JSON.stringify(previousHistory),
+      callback: callbackName
+    });
+
+    function cleanup() {
+      delete window[callbackName];
+      script.remove();
+      busy = false;
+      send.disabled = false;
+    }
+
+    window[callbackName] = function(data) {
+
+      loading.remove();
+
+      if (data && data.success) {
+
+        addMessage(data.reply, "bot");
+
+        history.push(
+          { role: "user", text: question },
+          { role: "model", text: data.reply }
+        );
+
+        history = history.slice(-6);
+
+      } else {
+        addMessage(
+          data && data.reply
+            ? data.reply
+            : "Sorry! Please try again.",
+          "bot"
+        );
+      }
+
+      cleanup();
+    };
+
+    script.onerror = function() {
+      loading.remove();
+      addMessage(
+        "Connection problem! Please try again.",
+        "bot"
+      );
+      cleanup();
+    };
+
+    script.src = API_URL + "?" + params.toString();
+
+    document.body.appendChild(script);
   }
 
   send.addEventListener("click", sendMessage);
@@ -1092,7 +1144,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   });
 
-});
+})();
 </script>
 </body>
 </html>
