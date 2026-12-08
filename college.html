@@ -1012,7 +1012,7 @@ document.addEventListener("DOMContentLoaded", function() {
   // OPEN CHAT
   if (chatButton && chatWindow) {
     chatButton.addEventListener("click", function() {
-      chatWindow.style.display = "block";
+      chatWindow.style.display = "flex";
       chatButton.style.display = "none";
     });
   }
@@ -1145,6 +1145,38 @@ document.body.appendChild(script);
   });
 
 });
+  /* ASTRE CHAT SCROLL FIX */
+
+#astreChatWindow {
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+  max-height: 80vh;
+  overflow: hidden;
+}
+
+#astreChatMessages {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  padding: 12px;
+}
+
+.astre-chat-input {
+  flex: 0 0 auto;
+  display: flex;
+  background: #ffffff;
+  padding: 10px;
+  position: relative;
+  z-index: 10;
+}
+
+#astreChatInput {
+  min-width: 0;
+  flex: 1;
+}
 </script>
 </body>
 </html>
