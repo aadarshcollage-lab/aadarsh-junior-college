@@ -816,6 +816,56 @@ footer p:hover {
     font-size: 10px;
   }
 }
+  /* ASTRE FLOATING SIDE MENU */
+
+.astre-floating-menu {
+  position: fixed;
+  right: 0;
+  top: 42%;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.astre-floating-menu button,
+.astre-floating-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 190px;
+  padding: 13px 15px;
+  background: #102746;
+  color: #ffffff;
+  border: 1px solid #d5a83c;
+  border-radius: 10px 0 0 10px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #0003;
+  transition: all 0.3s ease;
+}
+
+.astre-floating-menu button:hover,
+.astre-floating-menu a:hover {
+  background: #d5a83c;
+  color: #102746;
+  transform: translateX(-8px);
+}
+
+@media(max-width:600px) {
+  .astre-floating-menu {
+    top: 38%;
+  }
+
+  .astre-floating-menu button,
+  .astre-floating-menu a {
+    width: 155px;
+    padding: 11px 10px;
+    font-size: 10px;
+  }
+}
 </style>
 </head>
 
