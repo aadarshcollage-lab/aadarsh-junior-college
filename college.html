@@ -1109,24 +1109,24 @@ document.addEventListener("DOMContentLoaded", function() {
     };
 
     
-      console.error("ASTRE API URL:", script.src);
+script.onload = function() {
+  console.log("ASTRE SCRIPT LOADED SUCCESSFULLY");
+};
 
-loading.remove();
+script.onerror = function(event) {
 
-addMessage(
-  "API loading failed. Please check browser console.",
-  "bot"
-);
+  console.error("ASTRE SCRIPT LOAD ERROR:", event);
+  console.error("FAILED URL:", script.src);
 
-cleanup();
+  loading.remove();
 
-   const requestURL = API_URL + "?" + params.toString();
+  addMessage(
+    "ASTRE API connection failed. Check Console.",
+    "bot"
+  );
 
-console.log("ASTRE API REQUEST:", requestURL);
-
-script.src = requestURL;
-
-document.body.appendChild(script);
+  cleanup();
+};
   }
 
   send.addEventListener("click", sendMessage);
