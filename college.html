@@ -704,7 +704,33 @@ footer p:hover {
 #astreChatWindow[style*="display: block"] {
   animation: astreChatOpen 0.3s ease-out;
 }
+/* ASTRE QUICK QUESTIONS */
 
+.astre-quick-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  background: #f8fafc;
+}
+
+.astre-quick-questions button {
+  background: #ffffff;
+  color: #102746;
+  border: 1px solid #d5a83c;
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.astre-quick-questions button:hover {
+  background: #102746;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
 </style>
 </head>
 
@@ -1096,6 +1122,23 @@ document.addEventListener("DOMContentLoaded", loadLiveNotices);
       నమస్కారం! 👋<br>
       Welcome to Aadarsh Junior College.<br><br>
       నేను ASTRE Assistant. మీకు ఏ సమాచారం కావాలి?
+      <div class="astre-quick-questions">
+  <button onclick="sendQuickQuestion('What courses are available?')">
+    📚 Courses
+  </button>
+
+  <button onclick="sendQuickQuestion('How can I apply for admission?')">
+    📝 Admissions
+  </button>
+
+  <button onclick="sendQuickQuestion('What is the college fee?')">
+    💰 Fee Details
+  </button>
+
+  <button onclick="sendQuickQuestion('Where is the college located?')">
+    📍 Location
+  </button>
+</div>
     </div>
   </div>
 
@@ -1266,7 +1309,21 @@ document.body.appendChild(script);
   });
 
 });
+// ASTRE QUICK QUESTION FUNCTION
 
+function sendQuickQuestion(question) {
+  const input = document.getElementById("astreChatInput");
+
+  if (!input) return;
+
+  input.value = question;
+
+  const sendButton = document.getElementById("astreChatSend");
+
+  if (sendButton) {
+    sendButton.click();
+  }
+}
 </script>
 </body>
 </html>
