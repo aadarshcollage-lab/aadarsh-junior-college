@@ -599,7 +599,36 @@ footer p:hover {
     font-size: 12px;
   }
 }
+ /* ASTRE CHAT WINDOW FIX */
 
+#astreChatWindow {
+  height: 500px;
+  max-height: 80vh;
+  overflow: hidden;
+}
+
+#astreChatMessages {
+  height: 340px;
+  max-height: calc(80vh - 130px);
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  padding: 12px;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+.astre-chat-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: #fff;
+}
+
+#astreChatInput {
+  flex: 1;
+  min-width: 0;
+}
 </style>
 </head>
 
@@ -1150,36 +1179,7 @@ document.body.appendChild(script);
   });
 
 });
- /* ASTRE CHAT WINDOW FIX */
 
-#astreChatWindow {
-  height: 500px;
-  max-height: 80vh;
-  overflow: hidden;
-}
-
-#astreChatMessages {
-  height: 340px;
-  max-height: calc(80vh - 130px);
-  overflow-y: auto !important;
-  overflow-x: hidden;
-  padding: 12px;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-.astre-chat-input {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px;
-  background: #fff;
-}
-
-#astreChatInput {
-  flex: 1;
-  min-width: 0;
-}
 </script>
 </body>
 </html>
