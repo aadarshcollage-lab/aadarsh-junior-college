@@ -1120,9 +1120,13 @@ addMessage(
 
 cleanup();
 
-    script.src = API_URL + "?" + params.toString();
+   const requestURL = API_URL + "?" + params.toString();
 
-    document.body.appendChild(script);
+console.log("ASTRE API REQUEST:", requestURL);
+
+script.src = requestURL;
+
+document.body.appendChild(script);
   }
 
   send.addEventListener("click", sendMessage);
