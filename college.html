@@ -804,9 +804,12 @@ function closeAstrePopup() {
 
 <script>
 
+// ASTRE CHATBOT API
 const API_URL = "https://script.google.com/macros/s/AKfycbwUaYfXm_Pvh8TER90spH79sLrRng46FuRYC2LeHLwwaSSsAYMiqnTy9s9rj8W9Zb7-/exec";
 
-
+// NOTICE BOARD API
+const NOTICE_API_URL = "https://script.google.com/macros/s/AKfycbwAaDsfvolBaDpvK3I1W79kJJevUTnDCXLsRpsU2Vn_YX5LoDiCn_tkMOjFAXk43h6i/exec";
+  
 async function loadLiveNotices() {
   const board = document.getElementById("liveNoticeBoard");
   if (!board) return;
@@ -1011,11 +1014,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
   // OPEN CHAT
   if (chatButton && chatWindow) {
-    chatButton.addEventListener("click", function() {
-      chatWindow.style.display = "block";
-      chatButton.style.display = "none";
-    });
-  }
+  chatButton.addEventListener("click", function() {
+    console.log("ASTRE CHAT BUTTON CLICKED");
+
+    chatWindow.style.setProperty("display", "block", "important");
+    chatButton.style.display = "none";
+  });
+}
 
   // CLOSE CHAT
   if (closeButton && chatWindow) {
