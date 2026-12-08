@@ -838,5 +838,181 @@ async function loadLiveNotices() {
 
 document.addEventListener("DOMContentLoaded", loadLiveNotices);
 </script>
+
+<!-- ASTRE FREE CHATBOT -->
+
+<style>
+#astreChatButton {
+  position: fixed;
+  right: 22px;
+  bottom: 25px;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: #102746;
+  color: white;
+  border: 3px solid #d5a83c;
+  font-size: 32px;
+  cursor: pointer;
+  z-index: 99990;
+  box-shadow: 0 4px 15px #0004;
+}
+
+#astreChatWindow {
+  display: none;
+  position: fixed;
+  right: 22px;
+  bottom: 105px;
+  width: 340px;
+  max-width: calc(100vw - 30px);
+  height: 450px;
+  max-height: 70vh;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px #0004;
+  z-index: 99991;
+  font-family: Arial, sans-serif;
+}
+
+.astre-chat-header {
+  background: #102746;
+  color: white;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.astre-chat-header h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.astre-chat-header small {
+  color: #d5a83c;
+}
+
+#astreChatClose {
+  background: none;
+  color: white;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+#astreChatMessages {
+  padding: 15px;
+  height: calc(100% - 145px);
+  overflow-y: auto;
+  background: #f5f7fa;
+}
+
+.astre-chat-msg {
+  background: white;
+  padding: 11px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 90%;
+}
+
+.astre-chat-input {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  padding: 10px;
+  box-sizing: border-box;
+  background: white;
+  gap: 7px;
+}
+
+#astreChatInput {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+}
+
+#astreChatSend {
+  background: #102746;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+@media(max-width:480px) {
+  #astreChatWindow {
+    right: 12px;
+    bottom: 95px;
+    width: calc(100vw - 24px);
+  }
+}
+</style>
+
+<button id="astreChatButton" aria-label="Open ASTRE Assistant">
+  🤖
+</button>
+
+<div id="astreChatWindow">
+
+  <div class="astre-chat-header">
+    <div>
+      <h3>ASTRE ASSISTANT 🤖</h3>
+      <small>● AADARSH JUNIOR COLLEGE</small>
+    </div>
+
+    <button id="astreChatClose">×</button>
+  </div>
+
+  <div id="astreChatMessages">
+    <div class="astre-chat-msg">
+      నమస్కారం! 👋<br>
+      Welcome to Aadarsh Junior College.<br><br>
+      నేను ASTRE Assistant. మీకు ఏ సమాచారం కావాలి?
+    </div>
+  </div>
+
+  <div class="astre-chat-input">
+    <input id="astreChatInput"
+           type="text"
+           placeholder="Type your question...">
+
+    <button id="astreChatSend">Send</button>
+  </div>
+
+</div>
+
+<!-- END ASTRE CHATBOT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const chatButton = document.getElementById("astreChatButton");
+  const chatWindow = document.getElementById("astreChatWindow");
+  const closeButton = document.getElementById("astreChatClose");
+
+  if (!chatButton || !chatWindow || !closeButton) return;
+
+  // OPEN CHAT
+  chatButton.addEventListener("click", function() {
+    chatWindow.style.display = "block";
+    chatButton.style.display = "none";
+  });
+
+  // CLOSE CHAT
+  closeButton.addEventListener("click", function() {
+    chatWindow.style.display = "none";
+    chatButton.style.display = "block";
+  });
+
+});
+</script>
+
 </body>
 </html>
