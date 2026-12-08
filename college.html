@@ -1233,15 +1233,21 @@ document.addEventListener("DOMContentLoaded", function() {
   let busy = false;
 
   function addMessage(text, type) {
-    const msg = document.createElement("div");
-    msg.className = "astre-chat-msg";
-    msg.style.marginLeft = type === "user" ? "auto" : "0";
-    msg.style.background = type === "user" ? "#e4edf9" : "#ffffff";
+  const msg = document.createElement("div");
+  msg.className = "astre-chat-msg";
+  msg.style.marginLeft = type === "user" ? "auto" : "0";
+  msg.style.background = type === "user" ? "#e4edf9" : "#ffffff";
+
+  if (type === "bot" && text.includes("astre-typing-dots")) {
+    msg.innerHTML = text;
+  } else {
     msg.textContent = text;
-    messages.appendChild(msg);
-    messages.scrollTop = messages.scrollHeight;
-    return msg;
   }
+
+  messages.appendChild(msg);
+  messages.scrollTop = messages.scrollHeight;
+  return msg;
+}
 
   function sendMessage() {
 
