@@ -1108,14 +1108,17 @@ document.addEventListener("DOMContentLoaded", function() {
       cleanup();
     };
 
-    script.onerror = function() {
-      loading.remove();
-      addMessage(
-        "Connection problem! Please try again.",
-        "bot"
-      );
-      cleanup();
-    };
+    
+      console.error("ASTRE API URL:", script.src);
+
+loading.remove();
+
+addMessage(
+  "API loading failed. Please check browser console.",
+  "bot"
+);
+
+cleanup();
 
     script.src = API_URL + "?" + params.toString();
 
