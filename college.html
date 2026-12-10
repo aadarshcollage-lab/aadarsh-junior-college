@@ -42,18 +42,24 @@ header {
   box-shadow: 0 2px 12px #0001;
 }
 
+
 .logo {
-  width: 75px;
-  height: 75px;
-  border-radius: 50%;
+  width: 85px;
+  height: 85px;
   object-fit: contain;
-  background: white;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  flex-shrink: 0;
 }
 
 header h1 {
   color: #102746;
   font-size: 23px;
 }
+
 header {
   border-bottom: 3px solid #d5a83c;
 }
@@ -266,10 +272,11 @@ section {
     gap: 10px;
   }
 
-  .logo {
-    width: 60px;
-    height: 60px;
-  }
+.logo {
+  width: 65px;
+  height: 65px;
+}
+
 
   header h1 {
     font-size: 16px;
