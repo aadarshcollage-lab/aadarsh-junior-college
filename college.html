@@ -1563,6 +1563,99 @@ document.addEventListener("keydown", function(event) {
     transform: translateY(0) scale(1);
   }
 }
+  
+/* ADMISSION STATUS FORM */
+
+.admission-status-form {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admission-status-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+  background: #f8fafc;
+}
+
+.admission-status-form input:focus {
+  border-color: #d5a83c;
+  background: #ffffff;
+}
+
+.admission-status-form button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #102746;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admission-status-form button:hover {
+  background: #d5a83c;
+  color: #102746;
+}
+
+#admissionStatusResult {
+  margin-top: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+// ========================================
+// ADMISSION STATUS CHECK
+// ========================================
+
+function checkAdmissionStatusUI() {
+
+  const appNumber = document
+    .getElementById('admissionAppNumber').value.trim();
+
+  const mobile = document
+    .getElementById('admissionMobile').value.trim();
+
+  const result = document.getElementById('admissionStatusResult');
+
+  if (!appNumber || !mobile) {
+    result.innerHTML = 'Please enter Application Number and Mobile Number.';
+    return;
+  }
+
+  result.innerHTML = 'Checking Admission Status...';
+
+  google.script.run
+    .withSuccessHandler(function(response) {
+
+      result.innerHTML = `
+        <div style="background:#f0f7ff;padding:15px;border-radius:10px;margin-top:12px;">
+          <h3 style="color:#102746;">Application Details</h3>
+          <p><b>Application No:</b> ${response.applicationNumber}</p>
+          <p><b>Student Name:</b> ${response.studentName}</p>
+          <p><b>Class:</b> ${response.admissionClass}</p>
+          <p><b>Group:</b> ${response.group}</p>
+          <p><b>Status:</b> ${response.applicationStatus}</p>
+        </div>
+      `;
+
+    })
+    .withFailureHandler(function(error) {
+      result.innerHTML =
+        '<p style="color:red;">' + error.message + '</p>';
+    })
+    .checkAdmissionStatus(appNumber, mobile);
+}
+
 </style>
 
 
@@ -1649,13 +1742,37 @@ document.addEventListener("keydown", function(event) {
     <button onclick="closeAdmissionStatus()"
             class="admission-status-close">×</button>
 
-    <h2>ADMISSION STATUS</h2>
+    
+<h2>ADMISSION STATUS</h2>
 
-    <p>Check your admission application status</p>
+<p>Check your admission application status</p>
 
-  </div>
+<div class="admission-status-form">
+
+  <input
+    type="text"
+    id="admissionAppNumber"
+    placeholder="Enter Application Number"
+    maxlength="11">
+
+  <input
+    type="tel"
+    id="admissionMobile"
+    placeholder="Enter Registered Mobile Number"
+    maxlength="10">
+
+  <button type="button" onclick="checkAdmissionStatusUI()">
+    CHECK STATUS
+  </button>
+
+  <div id="admissionStatusResult"></div>
 
 </div>
+
+</div>
+
+</div>
+
   <script>
 
 // OPEN ADMISSION STATUS POPUP
