@@ -1437,9 +1437,9 @@ function sendQuickQuestion(question) {
     💬 <span>WHATSAPP</span>
   </a>
 
-  <button onclick="showAstrePanel('statusPanel')">
-    📄 <span>REGISTRATION STATUS</span>
-  </button>
+ <button onclick="showAstrePanel('statusPanel')">
+    📄 <span>ADMISSION STATUS</span>
+</button>
 
   <a href="tel:7305016139">
     📞 <span>CONTACT COLLEGE</span>
@@ -1504,6 +1504,64 @@ document.addEventListener("keydown", function(event) {
 
 #collegeAdmissionPopup.astre-show > div {
   animation: astrePopupIn 0.45s cubic-bezier(.2,.8,.2,1) forwards;
+}
+  /* ADMISSION STATUS POPUP */
+
+#admissionStatusPopup {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.70);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.admission-status-box {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 25px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+  border-top: 5px solid #d5a83c;
+  animation: admissionPopupShow 0.3s ease;
+}
+
+.admission-status-box h2 {
+  color: #102746;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.admission-status-box p {
+  color: #666;
+  font-size: 14px;
+}
+
+.admission-status-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 30px;
+  color: #102746;
+  cursor: pointer;
+}
+
+@keyframes admissionPopupShow {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 </style>
 
@@ -1580,6 +1638,46 @@ document.addEventListener("keydown", function(event) {
 
   </div>
 </div>
+<!-- ADMISSION STATUS POPUP -->
 
+<div id="admissionStatusPopup"
+     onclick="if(event.target === this) closeAdmissionStatus()"
+     style="display:none;">
+
+  <div class="admission-status-box">
+
+    <button onclick="closeAdmissionStatus()"
+            class="admission-status-close">×</button>
+
+    <h2>ADMISSION STATUS</h2>
+
+    <p>Check your admission application status</p>
+
+  </div>
+
+</div>
+  <script>
+
+// OPEN ADMISSION STATUS POPUP
+function openAdmissionStatus() {
+  const popup = document.getElementById('admissionStatusPopup');
+
+  if (popup) {
+    popup.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+// CLOSE ADMISSION STATUS POPUP
+function closeAdmissionStatus() {
+  const popup = document.getElementById('admissionStatusPopup');
+
+  if (popup) {
+    popup.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+}
+
+</script>
 </body>
 </html>
