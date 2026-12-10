@@ -1337,12 +1337,74 @@ document.addEventListener("DOMContentLoaded", loadLiveNotices);
     width: calc(100vw - 24px);
   }
 }
+  /* ASTRE PREMIUM ROTATING COLLEGE SEAL */
 
+#astreChatButton {
+  position: fixed;
+  right: 22px;
+  bottom: 105px;
+  width: 82px;
+  height: 82px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
 
-<button id="astreChatButton" aria-label="Open ASTRE Assistant">
-  💬
+.astre-seal-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: astreSealRotate 12s linear infinite;
+}
+
+.astre-seal-ring text {
+  fill: #d5a83c;
+  font-size: 7.2px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.astre-seal-logo {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: white;
+  border: 2px solid #d5a83c;
+  z-index: 2;
+}
+
+@keyframes astreSealRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+</style>
+
+<button id="astreChatButton" aria-label="Open ASTRE Assistant" type="button">
+
+  <svg class="astre-seal-ring" viewBox="0 0 100 100">
+    <defs>
+      <path id="astreSealPath"
+        d="M 50,50 m -39,0 a 39,39 0 1,1 78,0 a 39,39 0 1,1 -78,0"/>
+    </defs>
+
+    <text>
+      <textPath href="#astreSealPath">
+        AADARSH JUNIOR COLLEGE • ASTRE AI •
+      </textPath>
+    </text>
+  </svg>
+
+  <img
+    class="astre-seal-logo"
+    src="https://drive.google.com/thumbnail?id=1hZv-8FheVOOqJkCd2-tJeLsAjuJxSi8k&sz=w200"
+    alt="Aadarsh College">
+
 </button>
-
 <div id="astreChatWindow">
 
  <div class="astre-chat-header">
