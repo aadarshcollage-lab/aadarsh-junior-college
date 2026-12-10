@@ -1468,7 +1468,11 @@ function closeCollegeAdmission() {
     popup.style.display = "none";
   }, 350);
 }
-
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeCollegeAdmission();
+  }
+});
 </script>
 
 <style>
@@ -1505,7 +1509,9 @@ function closeCollegeAdmission() {
 
 <!-- ASTRE ADMISSION POPUP -->
 
-<div id="collegeAdmissionPopup" style="
+<div id="collegeAdmissionPopup"
+     onclick="if(event.target === this) closeCollegeAdmission()"
+     style="
   display:none;
   position:fixed;
   inset:0;
