@@ -1796,7 +1796,30 @@ document.addEventListener("keydown", function(event) {
     justify-content: center;
   }
 }
+.footer-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
 
+.footer-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-brand-header h2 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+@media(max-width:500px) {
+  .footer-brand-header {
+    justify-content: center;
+  }
+}
 </style>
 
 <script>
@@ -1995,8 +2018,7 @@ function closeAdmissionStatus() {
     popup.style.display = 'none';
     document.body.style.overflow = '';
   }
-}
-
+}    
 </script>
 </body>
 </html>
