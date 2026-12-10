@@ -1037,8 +1037,19 @@ footer {
   <div class="footer-container">
 
     <!-- COLLEGE DETAILS -->
-    <div class="footer-column footer-brand">
-      <h2>AADARSH JUNIOR COLLEGE</h2>
+    
+<div class="footer-column footer-brand">
+
+  <div class="footer-brand-header">
+
+    <img src="https://drive.google.com/thumbnail?id=1hZv-8FheVOOqJkCd2-tJeLsAjuJxSi8k&sz=w200"
+         alt="Aadarsh College Logo"
+         class="footer-logo">
+
+    <h2>AADARSH JUNIOR COLLEGE</h2>
+
+  </div>
+
       <p class="footer-tagline">
         QUALITY EDUCATION • BRIGHT FUTURE
       </p>
@@ -1749,6 +1760,34 @@ document.addEventListener("keydown", function(event) {
   margin-top: 10px;
   text-align: left;
   font-size: 14px;
+}
+
+.footer-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.footer-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.footer-brand-header h2 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+@media(max-width:500px) {
+  .footer-brand-header {
+    justify-content: center;
+  }
 }
 
 </style>
