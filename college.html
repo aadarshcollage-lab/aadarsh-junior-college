@@ -1614,8 +1614,11 @@ document.addEventListener("keydown", function(event) {
 }
 
 // ========================================
+
 // ADMISSION STATUS CHECK
 // ========================================
+
+const ASTRE_ADMISSION_API = "YOUR_GOOGLE_APPS_SCRIPT_EXEC_URL";
 
 function checkAdmissionStatusUI() {
 
@@ -1634,26 +1637,47 @@ function checkAdmissionStatusUI() {
 
   result.innerHTML = 'Checking Admission Status...';
 
-  google.script.run
-    .withSuccessHandler(function(response) {
+  const callbackName = 'astreCallback_' + Date.now();
 
-      result.innerHTML = `
-        <div style="background:#f0f7ff;padding:15px;border-radius:10px;margin-top:12px;">
-          <h3 style="color:#102746;">Application Details</h3>
-          <p><b>Application No:</b> ${response.applicationNumber}</p>
-          <p><b>Student Name:</b> ${response.studentName}</p>
-          <p><b>Class:</b> ${response.admissionClass}</p>
-          <p><b>Group:</b> ${response.group}</p>
-          <p><b>Status:</b> ${response.applicationStatus}</p>
-        </div>
-      `;
+  window[callbackName] = function(response) {
 
-    })
-    .withFailureHandler(function(error) {
+    delete window[callbackName];
+
+    if (!response || !response.success) {
       result.innerHTML =
-        '<p style="color:red;">' + error.message + '</p>';
-    })
-    .checkAdmissionStatus(appNumber, mobile);
+        '<p style="color:red;">' +
+        (response?.message || 'Application details not found.') +
+        '</p>';
+      return;
+    }
+
+    result.innerHTML = `
+      <div style="background:#f0f7ff;padding:15px;border-radius:10px;margin-top:12px;">
+        <h3 style="color:#102746;">Application Details</h3>
+        <p><b>Application No:</b> ${response.applicationNumber || ''}</p>
+        <p><b>Student Name:</b> ${response.studentName || ''}</p>
+        <p><b>Class:</b> ${response.admissionClass || ''}</p>
+        <p><b>Group:</b> ${response.group || ''}</p>
+        <p><b>Status:</b> ${response.applicationStatus || ''}</p>
+      </div>
+    `;
+  };
+
+  const script = document.createElement('script');
+
+  script.src = ASTRE_ADMISSION_API +
+    '?action=checkAdmissionStatus' +
+    '&applicationNo=' + encodeURIComponent(appNumber) +
+    '&mobile=' + encodeURIComponent(mobile) +
+    '&callback=' + callbackName;
+
+  script.onerror = function() {
+    delete window[callbackName];
+    result.innerHTML =
+      '<p style="color:red;">Unable to connect. Please try again.</p>';
+  };
+
+  document.body.appendChild(script);
 }
 
 </style>
