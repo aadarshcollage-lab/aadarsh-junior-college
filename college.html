@@ -1448,14 +1448,60 @@ function sendQuickQuestion(question) {
 </div>
  
 <script>
+
 function openCollegeAdmission() {
-  document.getElementById("collegeAdmissionPopup").style.display = "flex";
+  const popup = document.getElementById("collegeAdmissionPopup");
+
+  popup.style.display = "flex";
+
+  requestAnimationFrame(() => {
+    popup.classList.add("astre-show");
+  });
 }
 
 function closeCollegeAdmission() {
-  document.getElementById("collegeAdmissionPopup").style.display = "none";
+  const popup = document.getElementById("collegeAdmissionPopup");
+
+  popup.classList.remove("astre-show");
+
+  setTimeout(() => {
+    popup.style.display = "none";
+  }, 350);
 }
+
 </script>
+
+<style>
+@keyframes astreOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes astrePopupIn {
+  from {
+    opacity: 0;
+    transform: translateY(45px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#collegeAdmissionPopup {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#collegeAdmissionPopup.astre-show {
+  opacity: 1;
+  animation: astreOverlayIn 0.35s ease forwards;
+}
+
+#collegeAdmissionPopup.astre-show > div {
+  animation: astrePopupIn 0.45s cubic-bezier(.2,.8,.2,1) forwards;
+}
+</style>
 
 <!-- ASTRE ADMISSION POPUP -->
 
