@@ -1507,6 +1507,7 @@ document.addEventListener("keydown", function(event) {
 }
 </style>
 
+
 <!-- ASTRE ADMISSION POPUP -->
 
 <div id="collegeAdmissionPopup"
@@ -1521,34 +1522,62 @@ document.addEventListener("keydown", function(event) {
   justify-content:center;
   padding:15px;
 ">
- <!-- PREMIUM COLLEGE HEADER -->
+
+  <!-- POPUP MAIN CONTAINER -->
   <div style="
-    background:#102746;
-    color:white;
-    text-align:center;
-    padding:13px 50px 13px 15px;
-    border-bottom:3px solid #d5a83c;
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:850px;
+    height:90vh;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    position:relative;
   ">
-    <div style="font-size:17px;font-weight:bold;letter-spacing:1px;">
-      AADARSH JUNIOR COLLEGE
-    </div>
-    <div style="color:#e7c66e;font-size:12px;margin-top:5px;font-weight:bold;">
-      🎓 ADMISSION ENQUIRY • 2026–27
-    </div>
-  </div>
 
+    <!-- PREMIUM COLLEGE HEADER -->
+    <div style="
+      flex-shrink:0;
+      background:#102746;
+      color:white;
+      text-align:center;
+      padding:13px 50px 13px 15px;
+      border-bottom:3px solid #d5a83c;
+    ">
+      <div style="font-size:17px;font-weight:bold;letter-spacing:1px;">
+        AADARSH JUNIOR COLLEGE
+      </div>
+      <div style="color:#e7c66e;font-size:12px;margin-top:5px;font-weight:bold;">
+        🎓 ADMISSION ENQUIRY • 2026–27
+      </div>
+    </div>
+
+    <!-- CLOSE BUTTON -->
     <button onclick="closeCollegeAdmission()"
-      style="position:absolute;right:12px;top:10px;z-index:10;
-      border:none;background:#d5a83c;color:#102746;
-      width:36px;height:36px;border-radius:50%;
-      font-size:23px;cursor:pointer;">×</button>
+      style="
+        position:absolute;
+        right:12px;
+        top:10px;
+        z-index:10;
+        border:none;
+        background:#d5a83c;
+        color:#102746;
+        width:36px;
+        height:36px;
+        border-radius:50%;
+        font-size:23px;
+        cursor:pointer;
+      ">×</button>
 
-   <iframe
-  src="https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec?page=admission"
- style="width:100%;height:calc(100% - 55px);border:none;display:block;"
-  title="College Admission Form"
-  loading="eager">
-</iframe>
+    <!-- ADMISSION FORM -->
+    <iframe
+      src="https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec?page=admission"
+      style="width:100%;flex:1;min-height:0;border:none;display:block;"
+      title="College Admission Form"
+      loading="eager">
+    </iframe>
+
   </div>
 </div>
 
