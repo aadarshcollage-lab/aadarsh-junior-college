@@ -1615,19 +1615,14 @@ document.addEventListener("keydown", function(event) {
 
 // ========================================
 
+
+const ASTRE_ADMISSION_API = "https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
+
 // ADMISSION STATUS CHECK
-// ========================================
-
-const ASTRE_ADMISSION_API = "YOUR_GOOGLE_APPS_SCRIPT_EXEC_URL";
-
 function checkAdmissionStatusUI() {
 
-  const appNumber = document
-    .getElementById('admissionAppNumber').value.trim();
-
-  const mobile = document
-    .getElementById('admissionMobile').value.trim();
-
+  const appNumber = document.getElementById('admissionAppNumber').value.trim();
+  const mobile = document.getElementById('admissionMobile').value.trim();
   const result = document.getElementById('admissionStatusResult');
 
   if (!appNumber || !mobile) {
