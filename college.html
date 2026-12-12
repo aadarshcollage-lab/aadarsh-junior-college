@@ -1189,6 +1189,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 <script>
+
 function showNoticeTab(type, button) {
 
   document.querySelectorAll(".notice-board-tabs button")
@@ -1201,17 +1202,28 @@ function showNoticeTab(type, button) {
   if (!track) return;
 
   const notices = {
+
+    // ALL UPDATES
     notices: [
       "ASTRE 2026 – Important Examination Updates",
-      "Intermediate MPC & BiPC Admissions Open"
+      "Intermediate MPC & BiPC Admissions Open",
+      "College Annual Day Celebrations",
+      "Student Activities and Cultural Events",
+      "ASTRE 2026 Examination Schedule",
+      "Intermediate Examination Notifications"
     ],
+
+    // EVENTS ONLY
     events: [
       "College Annual Day Celebrations",
       "Student Activities and Cultural Events"
     ],
+
+    // EXAM UPDATES ONLY
     exams: [
       "ASTRE 2026 Examination Schedule",
-      "Intermediate Examination Notifications"
+      "Intermediate Examination Notifications",
+      "ASTRE 2026 – Important Examination Updates"
     ]
   };
 
