@@ -1432,7 +1432,7 @@ async function loadLiveNotices() {
     if (!response.ok) throw new Error("API Error");
 
     const notices = await response.json();
-
+    
     const activeNotices = notices.filter(item =>
       String(item.status).toUpperCase() === "ACTIVE"
     );
@@ -1459,10 +1459,13 @@ async function loadLiveNotices() {
       `;
     }).join("");
 
-  } catch (error) {
-    console.error("Notice Board Error:", error);
-    board.innerHTML = "<span>Unable to Load Notices</span>";
-  }
+  
+} catch (error) {
+  console.error("Notice Board Error:", error);
+  board.innerHTML = "<span>Unable to Load Notices: " +
+    error.message + "</span>";
+}
+
 }
 
 document.addEventListener("DOMContentLoaded", loadLiveNotices);
