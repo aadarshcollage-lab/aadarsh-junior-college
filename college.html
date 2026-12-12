@@ -1169,18 +1169,23 @@ footer {
 
 <!-- ===== END NOTICE BOARD ===== -->
 
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
   const track = document.querySelector(".notice-board-track");
 
-  if (track && !track.dataset.cloned) {
-    track.innerHTML += track.innerHTML;
-    track.dataset.cloned = "true";
-  }
+  if (!track || track.dataset.cloned === "true") return;
+
+  const originalItems = track.innerHTML;
+
+  track.innerHTML = originalItems + originalItems;
+
+  track.dataset.cloned = "true";
 
 });
 </script>
+
 
 <section class="admission" id="admissions">
   <h2 class="section-title">ADMISSIONS OPEN</h2>
@@ -2639,6 +2644,42 @@ document.addEventListener("keydown", function(event) {
   .notice-board-item {
     font-size: 11px;
     min-height: 65px;
+  }
+}
+
+/* ===== ASTRE NOTICE SMOOTH AUTO SCROLL ===== */
+
+.notice-board-list {
+  height: 272px !important;
+  max-height: 272px !important;
+  overflow: hidden !important;
+  position: relative;
+}
+
+.notice-board-track {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-shrink: 0;
+  animation: aadNoticeScroll 18s linear infinite !important;
+  will-change: transform;
+}
+
+.notice-board-item {
+  flex-shrink: 0 !important;
+  min-height: 68px;
+  box-sizing: border-box;
+}
+
+.notice-board-card:hover .notice-board-track {
+  animation-play-state: paused !important;
+}
+
+@keyframes aadNoticeScroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
   }
 }
 
