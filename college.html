@@ -2642,6 +2642,52 @@ document.addEventListener("keydown", function(event) {
   }
 }
 
+/* ===== LIVE UPDATES PULSE ANIMATION ===== */
+
+.notice-live-dot {
+  position: relative;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  min-width: 11px;
+  border-radius: 50%;
+  background: #e32636;
+  box-shadow: 0 0 0 0 rgba(227, 38, 54, 0.6);
+  animation: aadLivePulse 1.6s infinite;
+}
+
+.notice-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid rgba(227, 38, 54, 0.5);
+  border-radius: 50%;
+  animation: aadLiveRing 1.6s infinite;
+}
+
+@keyframes aadLivePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(227, 38, 54, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(227, 38, 54, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(227, 38, 54, 0);
+  }
+}
+
+@keyframes aadLiveRing {
+  0% {
+    transform: scale(0.7);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
 </style>
 <script>
 const ASTRE_ADMISSION_API = "https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
