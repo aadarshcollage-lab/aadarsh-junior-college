@@ -1175,30 +1175,27 @@ footer {
 
 <script>
 
-const noticeData = {
 
-  notices: [
-    { title: "ASTRE 2026 – Important Examination Updates", date: "12 DEC 2026", status: "NEW" },
-    { title: "Intermediate MPC & BiPC Admissions Open", date: "11 DEC 2026", status: "UPDATE" },
-    { title: "College Annual Day Celebrations", date: "10 DEC 2026", status: "NEW" },
-    { title: "Student Activities and Cultural Events", date: "09 DEC 2026", status: "UPDATE" },
-    { title: "ASTRE 2026 Examination Schedule", date: "08 DEC 2026", status: "NEW" },
-    { title: "Intermediate Examination Notifications", date: "07 DEC 2026", status: "UPDATE" },
-    { title: "Scholarship Application Updates", date: "06 DEC 2026", status: "UPDATE" }
-  ],
-
-  events: [
-    { title: "College Annual Day Celebrations", date: "10 DEC 2026", status: "NEW" },
-    { title: "Student Activities and Cultural Events", date: "09 DEC 2026", status: "UPDATE" }
-  ],
-
-  exams: [
-    { title: "ASTRE 2026 Examination Schedule", date: "08 DEC 2026", status: "NEW" },
-    { title: "Intermediate Examination Notifications", date: "07 DEC 2026", status: "UPDATE" },
-    { title: "ASTRE 2026 – Important Examination Updates", date: "12 DEC 2026", status: "NEW" }
-  ]
-
+let noticeData = {
+  notices: [],
+  events: [],
+  exams: []
 };
+
+function updateNoticeCategories(liveNotices) {
+  noticeData.notices = liveNotices.filter(item =>
+    String(item.category).toUpperCase() === "NOTICES"
+  );
+
+  noticeData.events = liveNotices.filter(item =>
+    String(item.category).toUpperCase() === "EVENTS"
+  );
+
+  noticeData.exams = liveNotices.filter(item =>
+    String(item.category).toUpperCase() === "EXAM UPDATES"
+  );
+}
+
 
 function showNoticeTab(type, button) {
 
