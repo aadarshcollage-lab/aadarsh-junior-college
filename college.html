@@ -3095,6 +3095,22 @@ document.addEventListener("keydown", function(event) {
     transform: translateX(-50%);
   }
 }
+  .updates-ticker-track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  width: max-content;
+  animation: updatesScroll 35s linear infinite;
+  will-change: transform;
+}
+
+.updates-ticker-track > * {
+  display: inline-flex;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
 
 /* TICKER CONTAINER */
 
