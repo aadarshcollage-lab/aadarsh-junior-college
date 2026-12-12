@@ -2848,6 +2848,23 @@ document.addEventListener("keydown", function(event) {
   font-size: 20px;
 }
 
+.notice-board-track {
+  text-align: left !important;
+}
+
+.notice-board-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  width: 100%;
+}
+
+.notice-board-item > span:nth-child(2) {
+  text-align: left !important;
+  flex: 1;
+}
+
 </style>
 <script>
 const ASTRE_ADMISSION_API = "https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
