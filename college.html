@@ -2946,6 +2946,35 @@ document.addEventListener("keydown", function(event) {
   animation-play-state: running !important;
 }
   
+/* NOTICE BOARD BOTTOM TO TOP SCROLL */
+
+#liveNoticeBoard {
+  overflow: hidden;
+  position: relative;
+  height: 260px;
+}
+
+#liveNoticeBoard .notice-board-track {
+  display: flex;
+  flex-direction: column;
+  animation: noticeBoardVerticalScroll 20s linear infinite;
+}
+
+#liveNoticeBoard .notice-board-item {
+  flex-shrink: 0;
+  padding: 12px 8px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+@keyframes noticeBoardVerticalScroll {
+  0% {
+    transform: translateY(260px);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
 /* LIVE UPDATES TICKER */
 
 .updates-ticker-track {
@@ -2986,17 +3015,40 @@ document.addEventListener("keydown", function(event) {
   }
 }
 
-@keyframes updatesVerticalScroll {
+
+/* UPDATES RIGHT TO LEFT SCROLL */
+
+.updates-ticker-track {
+  display: flex;
+  flex-direction: row;
+  width: max-content;
+  gap: 45px;
+  white-space: nowrap;
+  animation: updatesHorizontalScroll 25s linear infinite;
+}
+
+.updates-ticker-item {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+@keyframes updatesHorizontalScroll {
   0% {
-    transform: translateY(100%);
+    transform: translateX(100vw);
   }
   100% {
-    transform: translateY(-100%);
+    transform: translateX(-100%);
   }
 }
 
+/* TICKER CONTAINER */
+
 .notice-content {
   overflow: hidden;
+  white-space: nowrap;
 }
 
 </style>
