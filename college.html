@@ -1197,6 +1197,7 @@ function updateNoticeCategories(liveNotices) {
 }
 
 
+
 function showNoticeTab(type, button) {
 
   document.querySelectorAll(".notice-board-tabs button")
@@ -1208,37 +1209,41 @@ function showNoticeTab(type, button) {
 
   if (!track || !noticeData[type]) return;
 
-  // Stop previous animation
   track.style.animation = "none";
 
-  // Render selected notices
-  const items = noticeData[type].map(item => `
-    <div class="notice-board-item">
+  const items = noticeData[type].map(item => {
 
-      <span class="notice-arrow">▶</span>
+    const d = new Date(item.date);
 
-      <span>${item.title}</span>
+    const formattedDate =
+      String(d.getDate()).padStart(2, "0") + " " +
+      ["JAN","FEB","MAR","APR","MAY","JUN",
+       "JUL","AUG","SEP","OCT","NOV","DEC"][d.getMonth()] +
+      " " + d.getFullYear();
 
-      <span class="${item.status === 'NEW' ? 'notice-new' : 'notice-update'}">
-        ${item.status}
-      </span>
+    return `
+      <div class="notice-board-item">
+        <span class="notice-arrow">▶</span>
 
-      <span class="notice-date">
-        ${item.date}
-      </span>
+        <span>${item.notice}</span>
 
-      <span class="notice-next">›</span>
+        <span class="${item.badge === 'UPDATE' ? 'notice-update' : 'notice-new'}">
+          ${item.badge || "UPDATE"}
+        </span>
 
-    </div>
-  `).join("");
+        <span class="notice-date">${formattedDate}</span>
 
-  // Duplicate items for continuous scrolling
-  track.innerHTML = items + items;
+        <span class="notice-next">›</span>
+      </div>
+    `;
+  }).join("");
 
-  // Restart animation
+  track.innerHTML = items
+    ? items + items
+    : '<div class="notice-board-item">No Updates Available</div>';
+
   track.offsetHeight;
   track.style.animation = "";
-
 }
 
 // SHOW NOTICES AUTOMATICALLY WHEN WEBSITE OPENS
