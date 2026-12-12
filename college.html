@@ -1244,6 +1244,20 @@ function showNoticeTab(type, button) {
 
 }
 
+// SHOW NOTICES AUTOMATICALLY WHEN WEBSITE OPENS
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const firstTab = document.querySelector(
+    ".notice-board-tabs button"
+  );
+
+  if (firstTab) {
+    showNoticeTab("notices", firstTab);
+  }
+
+});
+
 </script>
 
 
