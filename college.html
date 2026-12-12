@@ -1356,7 +1356,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwUaYfXm_Pvh8TER90spH79
 // NOTICE BOARD API
 
 const NOTICE_API_URL = "https://script.google.com/macros/s/AKfycbwAaDsfvolBaDpvK3I1W79kJJevUTnDCXLsRpsU2Vn_YX5LoDiCn_tkMOjFAXk43h6i/exec";
-
+// SPREADSHEET UPDATES API
+const SPREADSHEET_API_URL = NOTICE_API_URL + "?type=spreadsheet";
 let noticeData = {
   notices: [],
   events: [],
@@ -1460,6 +1461,36 @@ async function loadLiveNotices() {
 }
 
 document.addEventListener("DOMContentLoaded", loadLiveNotices);
+document.addEventListener("DOMContentLoaded", async () => {
+
+  try {
+    const updates = await loadSpreadsheetUpdates();
+    console.log("ACTIVE SPREADSHEET UPDATES:", updates);
+
+  } catch (error) {
+    console.error("Spreadsheet Updates Error:", error);
+  }
+
+});
+async function loadSpreadsheetUpdates() {
+
+  const response = await fetch(
+    SPREADSHEET_API_URL + "&t=" + Date.now()
+  );
+
+  if (!response.ok) {
+    throw new Error("Spreadsheet Updates API Error");
+  }
+
+  const data = await response.json();
+
+  console.log("SPREADSHEET UPDATES:", data);
+
+  return data.filter(item =>
+    String(item.status || "").trim().toUpperCase() === "ACTIVE"
+  );
+
+}
 
 </script>
 
