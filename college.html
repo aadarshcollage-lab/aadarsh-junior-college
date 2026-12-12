@@ -1428,7 +1428,33 @@ const NOTICE_API_URL = "https://script.google.com/macros/s/AKfycbwAaDsfvolBaDpvK
   );
 
 } 
+function showNoticeTab(type, button) {
 
+  const board = document.getElementById("liveNoticeBoard");
+  if (!board) return;
+
+  document.querySelectorAll(".notice-board-tabs button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  if (button) {
+    button.classList.add("active");
+  }
+
+  const selectedNotices = noticeData[type] || [];
+
+  if (selectedNotices.length === 0) {
+    board.innerHTML = "<p>No updates available.</p>";
+    return;
+  }
+
+  board.innerHTML = selectedNotices.map(item => `
+    <div class="notice-board-item">
+      <span class="notice-date">${item.date || ""}</span>
+      <span class="notice-text">${item.notice || ""}</span>
+    </div>
+  `).join("");
+
+}
 async function loadLiveNotices() {
   const board = document.getElementById("liveNoticeBoard");
   if (!board) return;
