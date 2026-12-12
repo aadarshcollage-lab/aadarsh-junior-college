@@ -1132,13 +1132,13 @@ footer {
     </div>
 
     <div class="notice-board-list">
-
+    <div class="notice-board-track">
       <div class="notice-board-item">
         <span class="notice-arrow">▶</span>
         <span>ASTRE 2026 – Important Examination Updates</span>
         <span class="notice-next">›</span>
       </div>
-
+      
       <div class="notice-board-item">
         <span class="notice-arrow">▶</span>
         <span>Intermediate MPC & BiPC Admissions Open</span>
@@ -1168,6 +1168,19 @@ footer {
 </section>
 
 <!-- ===== END NOTICE BOARD ===== -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const track = document.querySelector(".notice-board-track");
+
+  if (track && !track.dataset.cloned) {
+    track.innerHTML += track.innerHTML;
+    track.dataset.cloned = "true";
+  }
+
+});
+</script>
 
 <section class="admission" id="admissions">
   <h2 class="section-title">ADMISSIONS OPEN</h2>
