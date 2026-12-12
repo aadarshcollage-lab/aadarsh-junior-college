@@ -1425,6 +1425,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwUaYfXm_Pvh8TER90spH79
 // NOTICE BOARD API
 const NOTICE_API_URL = "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnTEfVHyxfevsItnpV3TXriU6sYeUe3MXJXQzHyJT5sqduVd2QnUpezEhIEBNSnwq5wD2jI3gTh-sRgbRPJudZJZ2o50O_kdPnXbJh3ZOP8j1vH6n6gXIjjWKYdqJkdVbA34Ih5AtqwfiK0UjCsFGndDTN74W_sxNAbu3_tEAd8-8JFg8GzIXOscReUk0sRyWdmAWfpXTjuDGe80aT_kD4WB1cdnVMf4D4VbLfJgzLrnSXtgZXFgwwQ6dQV8vlza_195kmJRaX6gvnRO2LjFLsTFLQYWUA&lib=M0YyGub-tSk_o0Owd8LrxEnyBns8PLU60";
   
+
 async function loadLiveNotices() {
   const board = document.getElementById("liveNoticeBoard");
   if (!board) return;
@@ -1435,11 +1436,16 @@ async function loadLiveNotices() {
 
     const notices = await response.json();
 
-    if (!Array.isArray(notices) || notices.length === 0) {
-      board.innerHTML = "<span>📢 No Latest Announcements</span>";
+    const activeNotices = notices.filter(item =>
+      String(item.status).toUpperCase() === "ACTIVE"
+    );
+
+    if (activeNotices.length === 0) {
+      board.innerHTML = "<span>No Active Notices</span>";
       return;
     }
-    board.innerHTML = notices.map(item => {
+
+    board.innerHTML = activeNotices.map(item => {
       const d = new Date(item.date);
 
       const formattedDate =
@@ -1447,12 +1453,18 @@ async function loadLiveNotices() {
         String(d.getMonth() + 1).padStart(2, "0") + "-" +
         d.getFullYear();
 
-      return `<span>📢 ${item.notice} &nbsp; | &nbsp; ${formattedDate}</span>`;
+      return `
+        <span class="notice-item">
+          <b class="notice-badge">${item.badge || "UPDATE"}</b>
+          ${item.notice}
+          <small>${formattedDate}</small>
+        </span>
+      `;
     }).join("");
 
   } catch (error) {
     console.error("Notice Board Error:", error);
-    board.innerHTML = "<span>⚠️ Unable to Load Notices</span>";
+    board.innerHTML = "<span>Unable to Load Notices</span>";
   }
 }
 
