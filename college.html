@@ -1018,7 +1018,7 @@ footer {
   </div>
 
   <div class="notice-content">
-    <div class="notice-scroll" id="liveNoticeBoard">
+    <div class="notice-scroll" id="liveUpdatesBoard">
       <span>📢 Loading Latest Notices...</span>
     </div>
   </div>
@@ -1460,6 +1460,64 @@ async function loadLiveNotices() {
 }
 
 document.addEventListener("DOMContentLoaded", loadLiveNotices);
+
+<script>
+
+// ==================================
+// AADARSH COLLEGE LIVE UPDATES TICKER
+// ==================================
+
+async function loadLiveUpdatesTicker() {
+
+  const ticker = document.getElementById("liveUpdatesBoard");
+  if (!ticker) return;
+
+  try {
+
+    const response = await fetch(NOTICE_API_URL + "?t=" + Date.now());
+
+    if (!response.ok) {
+      throw new Error("API Error");
+    }
+
+    const data = await response.json();
+
+    const activeUpdates = data.filter(item =>
+      String(item.status || "").trim().toUpperCase() === "ACTIVE"
+    );
+
+    ticker.innerHTML = "";
+
+    if (activeUpdates.length === 0) {
+      ticker.innerHTML = "<span>No Latest Updates Available</span>";
+      return;
+    }
+
+    const track = document.createElement("div");
+    track.className = "updates-ticker-track";
+
+    track.innerHTML = activeUpdates.map(item => `
+      <div class="updates-ticker-item">
+        <span class="updates-live-dot"></span>
+        <span>${item.notice || ""}</span>
+      </div>
+    `).join("");
+
+    ticker.appendChild(track);
+
+  } catch (error) {
+
+    console.error("Updates Ticker Error:", error);
+
+    ticker.innerHTML = "<span>Unable to Load Updates</span>";
+
+  }
+
+}
+
+document.addEventListener("DOMContentLoaded", loadLiveUpdatesTicker);
+
+</script>
 
 </script>
 
