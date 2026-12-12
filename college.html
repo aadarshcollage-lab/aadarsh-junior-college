@@ -1481,25 +1481,6 @@ if (defaultTab) {
       board.innerHTML = "<span>No Active Notices</span>";
       return;
     }
-
-    board.innerHTML = activeNotices.map(item => {
-      const d = new Date(item.date);
-
-      const formattedDate =
-        String(d.getDate()).padStart(2, "0") + "-" +
-        String(d.getMonth() + 1).padStart(2, "0") + "-" +
-        d.getFullYear();
-
-      return `
-        <span class="notice-item">
-          <b class="notice-badge">${item.badge || "UPDATE"}</b>
-          ${item.notice}
-          <small>${formattedDate}</small>
-        </span>
-      `;
-    }).join("");
-
-  
 } catch (error) {
   console.error("Notice Board Error:", error);
   board.innerHTML = "<span>Unable to Load Notices: " +
