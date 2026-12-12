@@ -1395,13 +1395,16 @@ function showNoticeTab(type, button) {
     return;
   }
 
-  board.innerHTML = selectedNotices.map(item => `
-    <div class="notice-board-item">
-      <span class="notice-date">${item.date || ""}</span>
-      <span class="notice-text">${item.notice || ""}</span>
-    </div>
-  `).join("");
-
+ board.innerHTML = `
+  <div class="notice-board-track">
+    ${selectedNotices.map(item => `
+      <div class="notice-board-item">
+        <span class="notice-date">${item.date || ""}</span>
+        <span class="notice-text">${item.notice || ""}</span>
+      </div>
+    `).join("")}
+  </div>
+`;
 }
 async function loadLiveNotices() {
   const board = document.getElementById("liveNoticeBoard");
