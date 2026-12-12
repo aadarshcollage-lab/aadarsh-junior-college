@@ -1182,69 +1182,54 @@ let noticeData = {
   exams: []
 };
 
-function updateNoticeCategories(liveNotices) {
-  noticeData.notices = liveNotices.filter(item =>
-    String(item.category).toUpperCase() === "NOTICES"
-  );
 
-  noticeData.events = liveNotices.filter(item =>
-    String(item.category).toUpperCase() === "EVENTS"
-  );
+function loadLiveNotices() {
+  const board = document.getElementById("liveNoticeBoard");
+  if (!board) return;
 
-  noticeData.exams = liveNotices.filter(item =>
-    String(item.category).toUpperCase() === "EXAM UPDATES"
-  );
+  const callbackName = "handleCollegeNotices";
+
+  window[callbackName] = function(notices) {
+    try {
+      const activeNotices = notices.filter(item =>
+        String(item.status).trim().toUpperCase() === "ACTIVE"
+      );
+
+      updateNoticeCategories(activeNotices);
+
+      const defaultTab = document.querySelector(
+        ".notice-board-tabs button"
+      );
+
+      if (defaultTab) {
+        showNoticeTab("notices", defaultTab);
+      }
+
+      board.innerHTML = "LIVE UPDATES LOADED";
+
+      delete window[callbackName];
+
+    } catch (error) {
+      console.error("Notice Data Error:", error);
+      board.innerHTML = "Unable to Process Notices";
+    }
+  };
+
+  const script = document.createElement("script");
+
+  script.src = NOTICE_API_URL +
+    "?callback=" + callbackName +
+    "&t=" + Date.now();
+
+  script.onerror = function() {
+    board.innerHTML = "Unable to Load Notices";
+    console.error("Notice API JSONP Error");
+  };
+
+  document.body.appendChild(script);
 }
 
-
-
-function showNoticeTab(type, button) {
-
-  document.querySelectorAll(".notice-board-tabs button")
-    .forEach(btn => btn.classList.remove("active"));
-
-  button.classList.add("active");
-
-  const track = document.querySelector(".notice-board-track");
-
-  if (!track || !noticeData[type]) return;
-
-  track.style.animation = "none";
-
-  const items = noticeData[type].map(item => {
-
-    const d = new Date(item.date);
-
-    const formattedDate =
-      String(d.getDate()).padStart(2, "0") + " " +
-      ["JAN","FEB","MAR","APR","MAY","JUN",
-       "JUL","AUG","SEP","OCT","NOV","DEC"][d.getMonth()] +
-      " " + d.getFullYear();
-
-    return `
-      <div class="notice-board-item">
-        <span class="notice-arrow">▶</span>
-
-        <span>${item.notice}</span>
-
-        <span class="${item.badge === 'UPDATE' ? 'notice-update' : 'notice-new'}">
-          ${item.badge || "UPDATE"}
-        </span>
-
-        <span class="notice-date">${formattedDate}</span>
-
-        <span class="notice-next">›</span>
-      </div>
-    `;
-  }).join("");
-
-  track.innerHTML = items
-    ? items + items
-    : '<div class="notice-board-item">No Updates Available</div>';
-
-  track.offsetHeight;
-  track.style.animation = "";
-}
+document.addEventListener("DOMContentLoaded", loadLiveNotices);
 
 // SHOW NOTICES AUTOMATICALLY WHEN WEBSITE OPENS
 
