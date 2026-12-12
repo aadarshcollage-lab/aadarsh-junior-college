@@ -1123,11 +1123,13 @@ footer {
         LATEST UPDATES
       </div>
 
-      <div class="notice-board-tabs">
-        <button class="active">NOTICES</button>
-        <button>EVENTS</button>
-        <button>EXAM UPDATES</button>
-      </div>
+      
+<div class="notice-board-tabs">
+  <button class="active" onclick="showNoticeTab('notices', this)">NOTICES</button>
+  <button onclick="showNoticeTab('events', this)">EVENTS</button>
+  <button onclick="showNoticeTab('exams', this)">EXAM UPDATES</button>
+</div>
+
 
     </div>
 
@@ -1184,6 +1186,47 @@ document.addEventListener("DOMContentLoaded", function () {
   track.dataset.cloned = "true";
 
 });
+</script>
+
+<script>
+function showNoticeTab(type, button) {
+
+  document.querySelectorAll(".notice-board-tabs button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+
+  const track = document.querySelector(".notice-board-track");
+
+  if (!track) return;
+
+  const notices = {
+    notices: [
+      "ASTRE 2026 – Important Examination Updates",
+      "Intermediate MPC & BiPC Admissions Open"
+    ],
+    events: [
+      "College Annual Day Celebrations",
+      "Student Activities and Cultural Events"
+    ],
+    exams: [
+      "ASTRE 2026 Examination Schedule",
+      "Intermediate Examination Notifications"
+    ]
+  };
+
+  track.style.animation = "none";
+
+  track.innerHTML = notices[type].map(item => `
+    <div class="notice-board-item">
+      <span class="notice-arrow">▶</span>
+      <span>${item}</span>
+      <span class="notice-next">›</span>
+    </div>
+  `).join("");
+
+  track.style.animation = "";
+}
 </script>
 
 
