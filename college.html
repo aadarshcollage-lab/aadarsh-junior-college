@@ -1417,7 +1417,10 @@ async function loadLiveNotices() {
       String(item.status).toUpperCase() === "ACTIVE"
     );
     updateNoticeCategories(activeNotices);
-
+console.log(activeNotices.map(item => ({
+  notice: item.notice,
+  category: item.category
+})));
 const defaultTab = document.querySelector(
   ".notice-board-tabs button"
 );
