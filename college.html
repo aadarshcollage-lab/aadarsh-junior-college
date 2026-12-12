@@ -2325,41 +2325,55 @@ document.addEventListener("keydown", function(event) {
   color: #102746 !important;
 }
 
-/* ===== PREMIUM UPDATES DESIGN ===== */
 
-.updates-section,
-.updates-bar,
-.latest-updates {
+/* ===== AADARSH PREMIUM NOTICE BOARD ===== */
+
+.college-notice {
+  display: flex !important;
+  align-items: center !important;
+  width: 100%;
+  min-height: 42px;
   background: #ffffff !important;
-  color: #102746 !important;
+  border-bottom: 1px solid #e5e9ef;
+  overflow: hidden;
 }
 
-.updates-section p,
-.updates-bar p,
-.latest-updates p {
-  color: #102746 !important;
-  font-size: 12px !important;
-  font-weight: 500;
-}
+/* RED UPDATES LABEL */
 
-.updates-section a,
-.updates-bar a,
-.latest-updates a {
-  color: #102746 !important;
-  font-size: 12px !important;
-}
-
-/* UPDATES RED LABEL */
-
-.updates-section h2,
-.updates-bar h2,
-.latest-updates h2 {
+.college-notice .notice-title {
+  flex-shrink: 0;
   background: #c62828 !important;
   color: #ffffff !important;
   font-size: 12px !important;
-  padding: 7px 12px;
-  display: inline-block;
+  font-weight: 700 !important;
+  letter-spacing: 0.7px;
+  padding: 12px 20px;
 }
+
+/* WHITE NOTICE BACKGROUND */
+
+.college-notice .notice-content {
+  flex: 1;
+  background: #ffffff !important;
+  color: #102746 !important;
+  overflow: hidden;
+  padding: 10px 15px;
+}
+
+/* SMALL NAVY BLUE TEXT */
+
+.college-notice .notice-scroll {
+  color: #102746 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  white-space: nowrap;
+}
+
+.college-notice .notice-scroll span {
+  color: #102746 !important;
+  font-size: 12px !important;
+}
+
 
 </style>
 <script>
