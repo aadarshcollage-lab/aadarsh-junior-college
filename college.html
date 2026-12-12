@@ -2944,6 +2944,60 @@ document.addEventListener("keydown", function(event) {
 .notice-board-tabs:hover ~ .notice-board-track {
   animation-play-state: running !important;
 }
+  
+/* LIVE UPDATES TICKER */
+
+.updates-ticker-track {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: updatesVerticalScroll 18s linear infinite;
+}
+
+.updates-ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 28px;
+  color: #102746;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.updates-live-dot {
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  background: #e53935;
+  border-radius: 50%;
+  animation: updatesDotPulse 1.3s infinite;
+}
+
+@keyframes updatesDotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(229, 57, 53, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 57, 53, 0);
+  }
+}
+
+@keyframes updatesVerticalScroll {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+.notice-content {
+  overflow: hidden;
+}
+
 </style>
 <script>
 const ASTRE_ADMISSION_API = "https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
