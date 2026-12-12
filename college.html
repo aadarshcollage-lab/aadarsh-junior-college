@@ -1356,12 +1356,14 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwUaYfXm_Pvh8TER90spH79
 // NOTICE BOARD API
 
 const NOTICE_API_URL = "https://script.google.com/macros/s/AKfycbwAaDsfvolBaDpvK3I1W79kJJevUTnDCXLsRpsU2Vn_YX5LoDiCn_tkMOjFAXk43h6i/exec";
+
 let noticeData = {
   notices: [],
   events: [],
   exams: []
 };
- function updateNoticeCategories(liveNotices) {
+
+function updateNoticeCategories(liveNotices) {
 
   noticeData.notices = liveNotices.filter(item =>
     String(item.category || "").trim().toUpperCase() === "NOTICES"
@@ -1375,7 +1377,8 @@ let noticeData = {
     String(item.category || "").trim().toUpperCase() === "EXAM UPDATES"
   );
 
-} 
+}
+
 function showNoticeTab(type, button) {
 
   const board = document.getElementById("liveNoticeBoard");
@@ -1384,70 +1387,80 @@ function showNoticeTab(type, button) {
   document.querySelectorAll(".notice-board-tabs button")
     .forEach(btn => btn.classList.remove("active"));
 
-  if (button) {
-    button.classList.add("active");
-  }
+  if (button) button.classList.add("active");
 
   const selectedNotices = noticeData[type] || [];
+
+  board.innerHTML = "";
 
   if (selectedNotices.length === 0) {
     board.innerHTML = "<p>No updates available.</p>";
     return;
   }
 
-board.innerHTML = "";
+  const track = document.createElement("div");
+  track.className = "notice-board-track";
 
-const track = document.createElement("div");
-track.className = "notice-board-track";
+  track.innerHTML = selectedNotices.map(item => `
+    <div class="notice-board-item">
+      <span class="notice-date">${item.date || ""}</span>
+      <span class="notice-text">${item.notice || ""}</span>
+    </div>
+  `).join("");
 
-track.innerHTML = selectedNotices.map(item => `
-  <div class="notice-board-item">
-    <span class="notice-date">${item.date || ""}</span>
-    <span class="notice-text">${item.notice || ""}</span>
-  </div>
-`).join("");
+  board.appendChild(track);
 
-board.appendChild(track);
+}
+
 async function loadLiveNotices() {
+
   const board = document.getElementById("liveNoticeBoard");
   if (!board) return;
 
   try {
+
     const response = await fetch(NOTICE_API_URL + "?t=" + Date.now());
+
     if (!response.ok) throw new Error("API Error");
 
     const notices = await response.json();
-    
-    const activeNotices = notices.filter(item =>
-      String(item.status).toUpperCase() === "ACTIVE"
-    );
-    console.log("ALL API DATA:", notices);
-console.log("ACTIVE DATA:", activeNotices);
-    updateNoticeCategories(activeNotices);
-console.log(activeNotices.map(item => ({
-  notice: item.notice,
-  category: item.category
-})));
-const defaultTab = document.querySelector(
-  ".notice-board-tabs button"
-);
 
-if (defaultTab) {
-  showNoticeTab("notices", defaultTab);
-}
+    const activeNotices = notices.filter(item =>
+      String(item.status || "").toUpperCase() === "ACTIVE"
+    );
+
+    console.log("ALL API DATA:", notices);
+    console.log("ACTIVE DATA:", activeNotices);
+
+    updateNoticeCategories(activeNotices);
+
+    console.log("NOTICE DATA:", noticeData);
+
+    const defaultTab = document.querySelector(
+      ".notice-board-tabs button"
+    );
+
+    if (defaultTab) {
+      showNoticeTab("notices", defaultTab);
+    }
+
     if (activeNotices.length === 0) {
       board.innerHTML = "<span>No Active Notices</span>";
-      return;
     }
-} catch (error) {
-  console.error("Notice Board Error:", error);
-  board.innerHTML = "<span>Unable to Load Notices: " +
-    error.message + "</span>";
-}
+
+  } catch (error) {
+
+    console.error("Notice Board Error:", error);
+
+    board.innerHTML = "<span>Unable to Load Notices: " +
+      error.message + "</span>";
+
+  }
 
 }
 
 document.addEventListener("DOMContentLoaded", loadLiveNotices);
+
 </script>
 
 <!-- ASTRE FREE CHATBOT -->
