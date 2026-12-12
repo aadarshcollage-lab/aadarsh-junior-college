@@ -2438,6 +2438,197 @@ document.addEventListener("keydown", function(event) {
 }
 
 
+/* ===== AADARSH PREMIUM NOTICE BOARD ===== */
+
+.college-notice-board {
+  background: #ffffff;
+  padding: 35px 5%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.notice-board-heading {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: #d66b37;
+  margin: 0 0 35px;
+}
+
+.notice-board-heading span {
+  color: #4599d9;
+}
+
+.notice-board-heading::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #d5a83c;
+  margin: 15px auto 0;
+}
+
+.notice-board-card {
+  max-width: 1100px;
+  margin: auto;
+  background: #ffffff;
+  border: 1.5px solid #e7a6aa;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(16,39,70,0.07);
+}
+
+/* HEADER */
+
+.notice-board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px 25px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.notice-board-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #102746;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.notice-live-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #e32636;
+  box-shadow: 0 0 0 4px rgba(227,38,54,0.10);
+}
+
+/* TABS */
+
+.notice-board-tabs {
+  display: flex;
+  gap: 5px;
+  background: #f2f5f8;
+  padding: 5px;
+  border-radius: 12px;
+}
+
+.notice-board-tabs button {
+  border: none;
+  background: transparent;
+  color: #536273;
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notice-board-tabs button.active,
+.notice-board-tabs button:hover {
+  background: #e32636;
+  color: #ffffff;
+  box-shadow: 0 3px 9px rgba(227,38,54,0.2);
+}
+
+/* NOTICE LIST */
+
+.notice-board-list {
+  padding: 0 22px;
+  max-height: 300px;
+  overflow: hidden;
+}
+
+.notice-board-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 68px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #e8e8e8;
+  color: #26384b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.notice-board-item:hover {
+  background: #f8fafc;
+  color: #d52b3b;
+}
+
+.notice-arrow {
+  color: #e32636;
+  font-size: 11px;
+}
+
+.notice-next {
+  margin-left: auto;
+  color: #4599d9;
+  font-size: 25px;
+  font-weight: 300;
+}
+
+/* FOOTER */
+
+.notice-board-footer {
+  text-align: center;
+  padding: 17px;
+  background: #fafbfc;
+  color: #d52b3b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notice-board-footer:hover {
+  background: #f2f5f8;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .college-notice-board {
+    padding: 25px 12px;
+  }
+
+  .notice-board-heading {
+    font-size: 29px;
+  }
+
+  .notice-board-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 17px;
+  }
+
+  .notice-board-tabs {
+    width: 100%;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+  }
+
+  .notice-board-tabs button {
+    flex: 1;
+    padding: 9px 7px;
+    font-size: 10px;
+  }
+
+  .notice-board-list {
+    padding: 0 12px;
+  }
+
+  .notice-board-item {
+    font-size: 11px;
+    min-height: 65px;
+  }
+}
+
 </style>
 <script>
 const ASTRE_ADMISSION_API = "https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
