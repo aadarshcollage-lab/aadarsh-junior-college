@@ -1201,44 +1201,30 @@ function showNoticeTab(type, button) {
 
   if (!track) return;
 
-  const notices = {
+ 
+const notices = {
 
-    // ALL UPDATES
-    notices: [
-      "ASTRE 2026 – Important Examination Updates",
-      "Intermediate MPC & BiPC Admissions Open",
-      "College Annual Day Celebrations",
-      "Student Activities and Cultural Events",
-      "ASTRE 2026 Examination Schedule",
-      "Intermediate Examination Notifications"
-    ],
+  notices: [
+    { title: "ASTRE 2026 – Important Examination Updates", date: "12 DEC 2026", status: "NEW" },
+    { title: "Intermediate MPC & BiPC Admissions Open", date: "11 DEC 2026", status: "UPDATE" },
+    { title: "College Annual Day Celebrations", date: "10 DEC 2026", status: "NEW" },
+    { title: "Student Activities and Cultural Events", date: "09 DEC 2026", status: "UPDATE" },
+    { title: "ASTRE 2026 Examination Schedule", date: "08 DEC 2026", status: "NEW" },
+    { title: "Intermediate Examination Notifications", date: "07 DEC 2026", status: "UPDATE" }
+  ],
 
-    // EVENTS ONLY
-    events: [
-      "College Annual Day Celebrations",
-      "Student Activities and Cultural Events"
-    ],
+  events: [
+    { title: "College Annual Day Celebrations", date: "10 DEC 2026", status: "NEW" },
+    { title: "Student Activities and Cultural Events", date: "09 DEC 2026", status: "UPDATE" }
+  ],
 
-    // EXAM UPDATES ONLY
-    exams: [
-      "ASTRE 2026 Examination Schedule",
-      "Intermediate Examination Notifications",
-      "ASTRE 2026 – Important Examination Updates"
-    ]
-  };
+  exams: [
+    { title: "ASTRE 2026 Examination Schedule", date: "08 DEC 2026", status: "NEW" },
+    { title: "Intermediate Examination Notifications", date: "07 DEC 2026", status: "UPDATE" },
+    { title: "ASTRE 2026 – Important Examination Updates", date: "12 DEC 2026", status: "NEW" }
+  ]
+};
 
-  track.style.animation = "none";
-
-  track.innerHTML = notices[type].map(item => `
-    <div class="notice-board-item">
-      <span class="notice-arrow">▶</span>
-      <span>${item}</span>
-      <span class="notice-next">›</span>
-    </div>
-  `).join("");
-
-  track.style.animation = "";
-}
 </script>
 
 
