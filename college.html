@@ -1356,7 +1356,11 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwUaYfXm_Pvh8TER90spH79
 // NOTICE BOARD API
 
 const NOTICE_API_URL = "https://script.google.com/macros/s/AKfycbwAaDsfvolBaDpvK3I1W79kJJevUTnDCXLsRpsU2Vn_YX5LoDiCn_tkMOjFAXk43h6i/exec";
-
+let noticeData = {
+  notices: [],
+  events: [],
+  exams: []
+};
  function updateNoticeCategories(liveNotices) {
 
   noticeData.notices = liveNotices.filter(item =>
