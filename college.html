@@ -2770,6 +2770,65 @@ document.addEventListener("keydown", function(event) {
   }
 }
 
+/* NOTICE ITEM PREMIUM DESIGN */
+.notice-board-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px;
+  border-bottom: 1px solid #e8edf3;
+}
+
+/* NOTICE TITLE */
+.notice-board-item > span:nth-child(2) {
+  flex: 1;
+  color: #102746;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* NEW BADGE */
+.notice-new {
+  background: #fff0f0;
+  color: #d92332;
+  border: 1px solid #ffd1d5;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* UPDATE BADGE */
+.notice-update {
+  background: #edf4ff;
+  color: #245a9b;
+  border: 1px solid #d4e4fa;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* NOTICE DATE */
+.notice-date {
+  color: #78879a;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* NOTICE ARROW */
+.notice-arrow {
+  color: #d5a83c;
+  font-size: 12px;
+}
+
+.notice-next {
+  color: #d5a83c;
+  font-size: 20px;
+}
+
 </style>
 <script>
 const ASTRE_ADMISSION_API = "https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
