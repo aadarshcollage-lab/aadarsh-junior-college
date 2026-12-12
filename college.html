@@ -2134,48 +2134,49 @@ document.addEventListener("keydown", function(event) {
   padding-left: 23px;
 }
 
-/* AUTOMATIC DESKTOP HOVER */
 
+/* ASTRE PREMIUM DROPDOWN */
 
-/* PREMIUM AUTOMATIC DROPDOWN FIX */
+.college-main-nav .college-nav-dropdown {
+  position: relative;
+  overflow: visible;
+}
+
+.college-main-nav .college-nav-dropdown > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.college-main-nav .college-nav-dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.college-main-nav .college-nav-dropdown > summary::after {
+  content: "⌄";
+  color: #e5bd60;
+  margin-left: 5px;
+}
+
+.college-main-nav .college-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: #fff;
+  border-top: 3px solid #d5a83c;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+  padding: 7px 0;
+  z-index: 99999;
+}
 
 @media (min-width: 769px) {
-
-  .college-nav-dropdown {
-    position: relative;
-    overflow: visible;
-  }
-
-  .college-nav-dropdown:hover > .college-dropdown-menu,
-  .college-nav-dropdown:focus-within > .college-dropdown-menu {
+  .college-main-nav .college-nav-dropdown:hover > .college-dropdown-menu,
+  .college-main-nav .college-nav-dropdown:focus-within > .college-dropdown-menu,
+  .college-main-nav .college-nav-dropdown[open] > .college-dropdown-menu {
     display: block !important;
   }
-
-  .college-nav-dropdown:hover > summary {
-    color: #e5bd60;
-    cursor: pointer;
-  }
-
-  .college-dropdown-menu {
-    display: none;
-    visibility: visible;
-    opacity: 1;
-  }
-}
-
-/* PREMIUM ASTRE BUTTON */
-
-.college-main-nav .astre-nav-btn {
-  background: linear-gradient(135deg,#d5a83c,#f5d77b);
-  color: #102746 !important;
-  border: 1px solid #ffffff;
-  border-radius: 7px;
-  padding: 11px 19px;
-}
-
-.college-main-nav .astre-nav-btn:hover {
-  background: #ffffff;
-  color: #102746 !important;
 }
 
 /* MOBILE NAVIGATION */
@@ -2400,5 +2401,24 @@ function closeAdmissionStatus() {
   }
 }    
 </script>
+
+<script>
+document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
+
+  menu.addEventListener('mouseenter', function() {
+    if (window.innerWidth > 768) {
+      menu.setAttribute('open', '');
+    }
+  });
+
+  menu.addEventListener('mouseleave', function() {
+    if (window.innerWidth > 768) {
+      menu.removeAttribute('open');
+    }
+  });
+
+});
+</script>
+
 </body>
 </html>
