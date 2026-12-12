@@ -2136,10 +2136,30 @@ document.addEventListener("keydown", function(event) {
 
 /* AUTOMATIC DESKTOP HOVER */
 
+
+/* PREMIUM AUTOMATIC DROPDOWN FIX */
+
 @media (min-width: 769px) {
-  .college-nav-dropdown:hover .college-dropdown-menu,
-  .college-nav-dropdown:focus-within .college-dropdown-menu {
-    display: block;
+
+  .college-nav-dropdown {
+    position: relative;
+    overflow: visible;
+  }
+
+  .college-nav-dropdown:hover > .college-dropdown-menu,
+  .college-nav-dropdown:focus-within > .college-dropdown-menu {
+    display: block !important;
+  }
+
+  .college-nav-dropdown:hover > summary {
+    color: #e5bd60;
+    cursor: pointer;
+  }
+
+  .college-dropdown-menu {
+    display: none;
+    visibility: visible;
+    opacity: 1;
   }
 }
 
