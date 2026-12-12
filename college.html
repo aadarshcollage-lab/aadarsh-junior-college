@@ -960,23 +960,51 @@ footer {
     <p>SRIKAKULAM, ANDHRA PRADESH</p>
   </div>
 </header>
-<nav>
+
+<nav class="main-navigation">
+
   <a href="#home">HOME</a>
- <a href="about.html">ABOUT US</a>
-  <a href="#courses">COURSES</a>
-  <a href="#admissions">ADMISSIONS</a>
+
+  <!-- ABOUT US DROPDOWN -->
+  <details class="nav-dropdown">
+    <summary>ABOUT US <span>⌄</span></summary>
+    <div class="dropdown-menu">
+      <a href="about.html">College Profile</a>
+      <a href="#about">About Our College</a>
+    </div>
+  </details>
+
+  <!-- COURSES DROPDOWN -->
+  <details class="nav-dropdown">
+    <summary>COURSES <span>⌄</span></summary>
+    <div class="dropdown-menu">
+      <a href="#courses">M.P.C</a>
+      <a href="#courses">BI.P.C</a>
+    </div>
+  </details>
+
+  <!-- ADMISSIONS DROPDOWN -->
+  <details class="nav-dropdown">
+    <summary>ADMISSIONS <span>⌄</span></summary>
+    <div class="dropdown-menu">
+      <a href="#admissions">Admission Information</a>
+      <a href="#admissions">Admission Enquiry</a>
+      <a href="#contact">Contact for Admission</a>
+    </div>
+  </details>
+
   <a href="#contact">CONTACT</a>
 
- <a href="https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec"
-   target="_blank"
-   rel="noopener"
-   class="astre-nav-btn">
+  <a href="https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec"
+     target="_blank"
+     rel="noopener"
+     class="astre-nav-btn">
+    ASTRE 2026
+    <small>ACCESS STUDENT PORTAL</small>
+  </a>
 
-   ASTRE 2026
-   <small>ACCESS STUDENT PORTAL</small>
-
-</a>
 </nav>
+
 
 
 <!-- AADARSH COLLEGE NOTICE BOARD -->
@@ -1913,6 +1941,107 @@ document.addEventListener("keydown", function(event) {
     justify-content: center;
   }
 }
+  
+/* AADARSH OFFICIAL DROPDOWN NAVIGATION */
+
+.main-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.nav-dropdown {
+  position: relative;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nav-dropdown summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 0;
+  transition: 0.3s ease;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-dropdown summary span {
+  color: #e5bd60;
+  margin-left: 5px;
+}
+
+.nav-dropdown summary:hover {
+  color: #e5bd60;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 215px;
+  background: #ffffff;
+  border-top: 3px solid #d5a83c;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+  z-index: 99999;
+  padding: 8px 0;
+}
+
+.nav-dropdown[open] .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: block;
+  color: #102746 !important;
+  padding: 12px 18px !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.25s ease;
+}
+
+.dropdown-menu a:hover {
+  background: #f3f6fa;
+  color: #b58b2b !important;
+  padding-left: 24px !important;
+}
+
+@media (min-width: 601px) {
+  .nav-dropdown:hover .dropdown-menu,
+  .nav-dropdown:focus-within .dropdown-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-navigation {
+    gap: 12px 18px;
+    padding: 14px 10px;
+  }
+
+  .nav-dropdown {
+    font-size: 12px;
+  }
+
+  .dropdown-menu {
+    min-width: 185px;
+  }
+
+  .dropdown-menu a {
+    font-size: 12px !important;
+  }
+}
+
 </style>
 <script>
 const ASTRE_ADMISSION_API = "https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
