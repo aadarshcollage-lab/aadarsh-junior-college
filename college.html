@@ -2854,13 +2854,14 @@ document.addEventListener("keydown", function(event) {
   text-align: left !important;
   flex: 1;
 }
-/* Pause scrolling only when hovering notice content */
-.notice-board-card:hover .notice-board-track {
-  animation-play-state: running !important;
-}
-
+/* Pause only when pointer is over notice content */
 .notice-board-track:hover {
   animation-play-state: paused !important;
+}
+
+/* Keep scrolling while hovering tabs */
+.notice-board-tabs:hover ~ .notice-board-track {
+  animation-play-state: running !important;
 }
 </style>
 <script>
