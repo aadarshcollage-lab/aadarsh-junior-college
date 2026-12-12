@@ -3073,29 +3073,26 @@ document.addEventListener("keydown", function(event) {
 
 /* UPDATES RIGHT TO LEFT SCROLL */
 
+
 .updates-ticker-track {
   display: flex;
-  flex-direction: row;
-  width: max-content;
-  gap: 45px;
-  white-space: nowrap;
-  animation: updatesHorizontalScroll 25s linear infinite;
-}
-
-.updates-ticker-item {
-  display: inline-flex;
-  flex-direction: row;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  width: max-content;
+  animation: updatesScroll 35s linear infinite;
+  will-change: transform;
 }
 
-@keyframes updatesHorizontalScroll {
+#liveUpdatesBoard:hover .updates-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes updatesScroll {
   0% {
-    transform: translateX(100vw);
+    transform: translateX(0);
   }
+
   100% {
-    transform: translateX(-100%);
+    transform: translateX(-50%);
   }
 }
 
