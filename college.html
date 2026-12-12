@@ -1443,7 +1443,15 @@ async function loadLiveNotices() {
     const activeNotices = notices.filter(item =>
       String(item.status).toUpperCase() === "ACTIVE"
     );
+    updateNoticeCategories(activeNotices);
 
+const defaultTab = document.querySelector(
+  ".notice-board-tabs button"
+);
+
+if (defaultTab) {
+  showNoticeTab("notices", defaultTab);
+}
     if (activeNotices.length === 0) {
       board.innerHTML = "<span>No Active Notices</span>";
       return;
