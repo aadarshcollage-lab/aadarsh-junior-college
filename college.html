@@ -1175,62 +1175,6 @@ footer {
 
 <script>
 
-
-let noticeData = {
-  notices: [],
-  events: [],
-  exams: []
-};
-
-
-n loadLiveNotices() {
-  const board = document.getElementById("liveNoticeBoard");
-  if (!board) return;
-
-  const callbackName = "handleCollegeNotices";
-
-  window[callbackName] = function(notices) {
-    try {
-      const activeNotices = notices.filter(item =>
-        String(item.status).trim().toUpperCase() === "ACTIVE"
-      );
-
-      updateNoticeCategories(activeNotices);
-
-      const defaultTab = document.querySelector(
-        ".notice-board-tabs button"
-      );
-
-      if (defaultTab) {
-        showNoticeTab("notices", defaultTab);
-      }
-
-      board.innerHTML = "LIVE UPDATES LOADED";
-
-      delete window[callbackName];
-
-    } catch (error) {
-      console.error("Notice Data Error:", error);
-      board.innerHTML = "Unable to Process Notices";
-    }
-  };
-
-  const script = document.createElement("script");
-
-  script.src = NOTICE_API_URL +
-    "?callback=" + callbackName +
-    "&t=" + Date.now();
-
-  script.onerror = function() {
-    board.innerHTML = "Unable to Load Notices";
-    console.error("Notice API JSONP Error");
-  };
-
-  document.body.appendChild(script);
-}
-
-document.addEventListener("DOMContentLoaded", loadLiveNotices);
-
 // SHOW NOTICES AUTOMATICALLY WHEN WEBSITE OPENS
 
 document.addEventListener("DOMContentLoaded", function () {
