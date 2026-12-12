@@ -1183,7 +1183,7 @@ let noticeData = {
 };
 
 
-function loadLiveNotices() {
+n loadLiveNotices() {
   const board = document.getElementById("liveNoticeBoard");
   if (!board) return;
 
@@ -1413,7 +1413,21 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwUaYfXm_Pvh8TER90spH79
 
 const NOTICE_API_URL = "https://script.google.com/macros/s/AKfycbwAaDsfvolBaDpvK3I1W79kJJevUTnDCXLsRpsU2Vn_YX5LoDiCn_tkMOjFAXk43h6i/exec";
 
-  
+ function updateNoticeCategories(liveNotices) {
+
+  noticeData.notices = liveNotices.filter(item =>
+    String(item.category || "").trim().toUpperCase() === "NOTICES"
+  );
+
+  noticeData.events = liveNotices.filter(item =>
+    String(item.category || "").trim().toUpperCase() === "EVENTS"
+  );
+
+  noticeData.exams = liveNotices.filter(item =>
+    String(item.category || "").trim().toUpperCase() === "EXAM UPDATES"
+  );
+
+} 
 
 async function loadLiveNotices() {
   const board = document.getElementById("liveNoticeBoard");
