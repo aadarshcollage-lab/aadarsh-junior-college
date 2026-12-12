@@ -1500,6 +1500,9 @@ async function loadSpreadsheetUpdates() {
 // AADARSH COLLEGE LIVE UPDATES TICKER
 // ==================================
 
+
+// AADARSH COLLEGE - SPREADSHEET UPDATES TICKER
+
 async function loadLiveUpdatesTicker() {
 
   const ticker = document.getElementById("liveUpdatesBoard");
@@ -1507,10 +1510,12 @@ async function loadLiveUpdatesTicker() {
 
   try {
 
-    const response = await fetch(NOTICE_API_URL + "?t=" + Date.now());
+    const response = await fetch(
+      SPREADSHEET_API_URL + "&t=" + Date.now()
+    );
 
     if (!response.ok) {
-      throw new Error("API Error");
+      throw new Error("Spreadsheet Updates API Error");
     }
 
     const data = await response.json();
@@ -1522,27 +1527,46 @@ async function loadLiveUpdatesTicker() {
     ticker.innerHTML = "";
 
     if (activeUpdates.length === 0) {
-      ticker.innerHTML = "<span>No Latest Updates Available</span>";
+      ticker.textContent = "No Latest Updates Available";
       return;
     }
 
     const track = document.createElement("div");
     track.className = "updates-ticker-track";
 
-    track.innerHTML = activeUpdates.map(item => `
-      <div class="updates-ticker-item">
-        <span class="updates-live-dot"></span>
-        <span>${item.notice || ""}</span>
-      </div>
-    `).join("");
+    activeUpdates.forEach(item => {
+
+      const updateItem = document.createElement("div");
+      updateItem.className = "updates-ticker-item";
+
+      const dot = document.createElement("span");
+      dot.className = "updates-live-dot";
+
+      const title = document.createElement("span");
+      title.textContent = item.title || "";
+
+      updateItem.appendChild(dot);
+      updateItem.appendChild(title);
+
+      if (item.link) {
+        const link = document.createElement("a");
+        link.href = item.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = " VIEW";
+        updateItem.appendChild(link);
+      }
+
+      track.appendChild(updateItem);
+
+    });
 
     ticker.appendChild(track);
 
   } catch (error) {
 
     console.error("Updates Ticker Error:", error);
-
-    ticker.innerHTML = "<span>Unable to Load Updates</span>";
+    ticker.textContent = "Unable to Load Updates";
 
   }
 
