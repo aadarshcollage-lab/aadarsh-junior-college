@@ -1416,6 +1416,8 @@ async function loadLiveNotices() {
     const activeNotices = notices.filter(item =>
       String(item.status).toUpperCase() === "ACTIVE"
     );
+    console.log("ALL API DATA:", notices);
+console.log("ACTIVE DATA:", activeNotices);
     updateNoticeCategories(activeNotices);
 console.log(activeNotices.map(item => ({
   notice: item.notice,
