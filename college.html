@@ -1472,6 +1472,85 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
 });
+
+function renderLiveUpdates(updates) {
+
+  const board = document.getElementById("liveUpdatesBoard");
+  if (!board) return;
+
+  board.innerHTML = "";
+
+  if (!updates.length) {
+    board.textContent = "No Active Updates";
+    return;
+  }
+
+  const track = document.createElement("div");
+  track.className = "updates-ticker-track";
+
+  function createGroup() {
+
+    const group = document.createElement("div");
+    group.className = "updates-ticker-group";
+
+    updates.forEach((item, index) => {
+
+      const text = document.createElement("span");
+      text.className = "updates-ticker-item";
+
+      const url = String(item.link || "").trim();
+
+      if (url) {
+        try {
+          const parsed = new URL(url, window.location.href);
+
+          if (parsed.protocol === "https:" ||
+              parsed.protocol === "http:") {
+
+            const link = document.createElement("a");
+            link.href = parsed.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = item.title || item.notice || "UPDATE";
+
+            text.appendChild(link);
+
+          } else {
+            text.textContent = item.title || item.notice || "UPDATE";
+          }
+
+        } catch (e) {
+          text.textContent = item.title || item.notice || "UPDATE";
+        }
+
+      } else {
+        text.textContent = item.title || item.notice || "UPDATE";
+      }
+
+      group.appendChild(text);
+
+      if (index !== updates.length - 1) {
+        const separator = document.createElement("span");
+        separator.className = "updates-ticker-separator";
+        separator.textContent = "•";
+        group.appendChild(separator);
+      }
+
+    });
+
+    return group;
+  }
+
+  track.appendChild(createGroup());
+
+  const duplicate = createGroup();
+  duplicate.setAttribute("aria-hidden", "true");
+  track.appendChild(duplicate);
+
+  board.appendChild(track);
+}
+
+
 async function loadSpreadsheetUpdates() {
 
   const response = await fetch(
@@ -1486,12 +1565,16 @@ async function loadSpreadsheetUpdates() {
 
   console.log("SPREADSHEET UPDATES:", data);
 
-  return data.filter(item =>
+  const activeUpdates = data.filter(item =>
     String(item.status || "").trim().toUpperCase() === "ACTIVE"
   );
 
-}
+  console.log("ACTIVE SPREADSHEET UPDATES:", activeUpdates);
 
+  renderLiveUpdates(activeUpdates);
+
+  return activeUpdates;
+}
 </script>
 
 <script>
@@ -3119,6 +3202,68 @@ document.addEventListener("keydown", function(event) {
   white-space: nowrap;
 }
 
+.notice-content {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#liveUpdatesBoard {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.updates-ticker-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: updatesScroll 35s linear infinite;
+  will-change: transform;
+}
+
+.updates-ticker-group {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  white-space: nowrap;
+}
+
+.updates-ticker-item {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.updates-ticker-item a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.updates-ticker-item a:hover {
+  color: #d5a83c;
+  text-decoration: underline;
+}
+
+.updates-ticker-separator {
+  color: #d5a83c;
+}
+
+#liveUpdatesBoard:hover .updates-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes updatesScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
 </style>
 <script>
 const ASTRE_ADMISSION_API = "https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
