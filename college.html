@@ -1542,11 +1542,6 @@ function renderLiveUpdates(updates) {
   }
   track.style.width = "max-content";
   track.appendChild(createGroup());
-
-  const duplicate = createGroup();
-  duplicate.setAttribute("aria-hidden", "true");
-  track.appendChild(duplicate);
-
   board.appendChild(track);
 }
 
