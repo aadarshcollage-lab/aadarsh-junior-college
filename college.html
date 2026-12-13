@@ -2490,7 +2490,23 @@ document.addEventListener("keydown", function(event) {
   padding: 7px 0;
   z-index: 99999;
 }
+@media (min-width: 769px) {
 
+  .college-main-nav .college-nav-dropdown {
+    padding-bottom: 0;
+  }
+
+  .college-main-nav .college-dropdown-menu {
+    top: 100%;
+    margin-top: 0;
+  }
+
+  .college-main-nav .college-nav-dropdown:hover,
+  .college-main-nav .college-dropdown-menu:hover {
+    display: block;
+  }
+
+}
 @media (min-width: 769px) {
   .college-main-nav .college-nav-dropdown:hover > .college-dropdown-menu,
   .college-main-nav .college-nav-dropdown:focus-within > .college-dropdown-menu,
