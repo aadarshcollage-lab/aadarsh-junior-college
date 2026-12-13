@@ -3057,58 +3057,52 @@ document.addEventListener("keydown", function(event) {
 }
 
 
-/* UPDATES RIGHT TO LEFT SCROLL */
 
+/* UPDATES RIGHT TO LEFT SCROLL */
 
 .updates-ticker-track {
   display: flex;
   align-items: center;
   width: max-content;
+  gap: 0;
   animation: updatesScroll 35s linear infinite;
   will-change: transform;
 }
 
-#liveUpdatesBoard:hover .updates-ticker-track {
-  animation-play-state: paused;
-}
-
-
-.updates-ticker-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  animation: updatesScroll 25s linear infinite;
-  will-change: transform;
-}
-
 .updates-ticker-group {
-  display: inline-flex;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   flex: 0 0 auto;
   width: max-content;
+  gap: 18px;
+  padding-right: 18px;
   white-space: nowrap;
-  word-break: keep-all;
-  overflow-wrap: normal;
-}
-
-.updates-ticker-item {
-  display: inline-block;
-  flex: 0 0 auto;
-  white-space: nowrap;
-  word-break: keep-all;
 }
 
 .updates-ticker-item {
   display: inline-flex;
   flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
   white-space: nowrap;
+  color: #102746;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.updates-ticker-item a {
+  display: inline-block;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 @keyframes updatesScroll {
   from {
     transform: translateX(0);
   }
-
   to {
     transform: translateX(-50%);
   }
@@ -3118,54 +3112,6 @@ document.addEventListener("keydown", function(event) {
   animation-play-state: paused;
 }
 
-
-
-.notice-content {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-}
-
-#liveUpdatesBoard {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  position: relative;
-}
-
-.updates-ticker-track {
-  gap: 0;
-}
-
-.updates-ticker-group {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  align-items: center;
-  flex: 0 0 auto;
-  gap: 18px;
-  padding-right: 18px;
-  white-space: nowrap;
-  min-width: 100%;
-  box-sizing: border-box;
-}
-
-.updates-ticker-item {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  white-space: nowrap;
-}
-
-.updates-ticker-item a {
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-}
 
 .updates-ticker-separator {
   flex: 0 0 auto;
