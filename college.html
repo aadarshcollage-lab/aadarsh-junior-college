@@ -1235,28 +1235,30 @@ document.addEventListener("DOMContentLoaded", function () {
       </p>
     </div>
 
-    <!-- QUICK LINKS -->
-    <div class="footer-column">
-      <h3>QUICK LINKS</h3>
+    
+<!-- QUICK LINKS -->
+<div class="footer-column">
+  <h3>QUICK LINKS</h3>
 
-      <a href="college.html">Home</a>
-      <a href="about.html">About Us</a>
-      <a href="college.html#courses">Courses</a>
-      <a href="college.html#admissions">Admissions</a>
-      <a href="college.html#contact">Contact</a>
+  <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Home</a>
 
-      <a href="https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec"
-         target="_blank"
-         rel="noopener">
-        ASTRE 2026
-      </a>
-    </div>
+  <a href="about.html">About Us</a>
+
+  <a href="#courses">Courses</a>
+
+  <a href="#admissions">Admissions</a>
+
+  <a href="#contact">Contact</a>
+
+  <a href="https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec" target="_blank" rel="noopener">ASTRE 2026</a>
+</div>
+
 
     <!-- COURSES -->
     <div class="footer-column">
       <h3>OUR COURSES</h3>
-      <a href="college.html#courses">M.P.C</a>
-      <a href="college.html#courses">BI.P.C</a>
+      <a href="#courses">M.P.C</a>
+<a href="#courses">BI.P.C</a>
     </div>
 
     <!-- CONTACT -->
@@ -3233,6 +3235,43 @@ document.addEventListener("keydown", function(event) {
   #aadarshVisitorsCounter {
     padding: 12px 20px;
   }
+}
+
+/* AADARSH VISITORS NUMBER BOX */
+
+.footer-visitors {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px auto;
+}
+
+.visitors-label {
+  color: #d6ae59;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#aadarshTotalVisitors {
+  display: inline-block;
+  min-width: 55px;
+  padding: 7px 14px;
+  text-align: center;
+  background: #ffffff;
+  color: #102746;
+  border: 1px solid #d6ae59;
+  border-radius: 7px;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+/* AADARSH COLLEGE SMOOTH NAVIGATION */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 </style>
