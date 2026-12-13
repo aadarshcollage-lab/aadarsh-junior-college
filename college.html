@@ -3082,10 +3082,20 @@ document.addEventListener("keydown", function(event) {
 }
 
 .updates-ticker-group {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
+  width: max-content;
   white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.updates-ticker-item {
+  display: inline-block;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  word-break: keep-all;
 }
 
 .updates-ticker-item {
