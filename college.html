@@ -3077,20 +3077,42 @@ document.addEventListener("keydown", function(event) {
   animation-play-state: paused;
 }
 
-@keyframes updatesScroll {
-  0% {
-    transform: translateX(0);
-  }
 
-  100% {
-    transform: translateX(-50%);
-  }
+.updates-ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: updatesScroll 25s linear infinite;
+  will-change: transform;
 }
-.updates-ticker-track > * {
+
+.updates-ticker-group {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.updates-ticker-item {
   display: inline-flex;
   flex: 0 0 auto;
   white-space: nowrap;
 }
+
+@keyframes updatesScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+#liveUpdatesBoard:hover .updates-ticker-track {
+  animation-play-state: paused;
+}
+
 
 
 .notice-content {
