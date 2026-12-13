@@ -1310,6 +1310,37 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 <!-- END VISITORS COUNTER -->
 
+<script>
+(function () {
+
+  const API_URL = "https://script.google.com/macros/s/AKfycbzJh8VelI0SC4m97i0JF6KGmYToHhYuIKfOOUVbXRggrY14ISxlPdxpDKdWTQo_ChIM/exec";
+
+  window.aadarshVisitorsCallback = function (data) {
+
+    const counter = document.getElementById("aadarshTotalVisitors");
+
+    if (counter && data && typeof data.totalVisitors === "number") {
+      counter.textContent = data.totalVisitors.toLocaleString("en-IN");
+    }
+
+    delete window.aadarshVisitorsCallback;
+  };
+
+  const script = document.createElement("script");
+
+  script.src = API_URL + "?callback=aadarshVisitorsCallback";
+
+  script.onerror = function () {
+    const counter = document.getElementById("aadarshTotalVisitors");
+    if (counter) counter.textContent = "Unavailable";
+    delete window.aadarshVisitorsCallback;
+  };
+
+  document.head.appendChild(script);
+
+})();
+</script>
+
 
 
 <!-- WHATSAPP FLOATING BUTTON -->
