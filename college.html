@@ -1313,9 +1313,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const counter = document.getElementById("aadarshTotalVisitors");
 
-    if (counter && data && typeof data.totalVisitors === "number") {
-      counter.textContent = data.totalVisitors.toLocaleString("en-IN");
-    }
+    
+if (counter && data && typeof data.totalVisitors === "number") {
+
+  const digits = String(data.totalVisitors);
+
+  counter.innerHTML = digits.split("").map(digit => {
+    return `<span class="visitor-digit">${digit}</span>`;
+  }).join("");
+
+}
+
 
     delete window.aadarshVisitorsCallback;
   };
