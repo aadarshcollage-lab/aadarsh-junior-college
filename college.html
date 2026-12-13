@@ -944,7 +944,7 @@ footer {
     font-size: 10px;
   }
 }
-</style>
+
 </head>
 
 <body>
@@ -1819,7 +1819,7 @@ document.addEventListener("DOMContentLoaded", loadLiveUpdatesTicker);
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
-</style>
+
 
 <button id="astreChatButton" aria-label="Open ASTRE Assistant" type="button">
 
@@ -3195,60 +3195,61 @@ document.addEventListener("keydown", function(event) {
   white-space: nowrap;
 }
 
-/* TICKER CONTAINER */
-
-.notice-content {
-  overflow: hidden;
-  white-space: nowrap;
-}
 
 .notice-content {
   flex: 1;
   min-width: 0;
   overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 
 #liveUpdatesBoard {
+  display: block;
   width: 100%;
+  height: 100%;
   overflow: hidden;
   white-space: nowrap;
+  position: relative;
 }
 
 .updates-ticker-track {
   display: flex;
+  flex-direction: row;
   flex-wrap: nowrap;
+  align-items: center;
   width: max-content;
+  gap: 0;
   animation: updatesScroll 35s linear infinite;
   will-change: transform;
 }
 
 .updates-ticker-group {
   display: flex;
-  flex: 0 0 auto;
+  flex-direction: row;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 28px;
-  padding-right: 28px;
+  flex: 0 0 auto;
+  gap: 18px;
+  padding-right: 18px;
   white-space: nowrap;
 }
 
 .updates-ticker-item {
+  display: inline-flex;
   flex: 0 0 auto;
+  align-items: center;
   white-space: nowrap;
 }
 
 .updates-ticker-item a {
-  color: inherit;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
 }
 
-.updates-ticker-item a:hover {
-  color: #d5a83c;
-  text-decoration: underline;
-}
-
 .updates-ticker-separator {
+  flex: 0 0 auto;
   color: #d5a83c;
 }
 
@@ -3257,13 +3258,15 @@ document.addEventListener("keydown", function(event) {
 }
 
 @keyframes updatesScroll {
-  from {
+  0% {
     transform: translateX(0);
   }
-  to {
+
+  100% {
     transform: translateX(-50%);
   }
 }
+
 </style>
 <script>
 const ASTRE_ADMISSION_API = "https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
