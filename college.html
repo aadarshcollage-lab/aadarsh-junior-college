@@ -1286,12 +1286,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
   </div>
 
+ 
   <div class="footer-bottom">
     <p>© 2026 AADARSH JUNIOR COLLEGE. ALL RIGHTS RESERVED.</p>
     <p>Designed for Excellence • Srikakulam</p>
   </div>
 
+  <!-- TOTAL VISITORS COUNTER -->
+  <div class="footer-visitors">
+    <span class="visitors-label">VISITORS :</span>
+    <span id="totalVisitorsCount">Loading...</span>
+  </div>
+
 </footer>
+
+<!-- AADARSH COLLEGE TOTAL VISITORS -->
+<div id="aadarshVisitorsCounter">
+  <div class="visitor-counter-icon">👥</div>
+  <div class="visitor-counter-info">
+    <span class="visitor-counter-label">TOTAL WEBSITE VISITORS</span>
+    <strong id="aadarshTotalVisitors">Loading...</strong>
+  </div>
+</div>
+<!-- END VISITORS COUNTER -->
+
 
 
 <!-- WHATSAPP FLOATING BUTTON -->
@@ -3117,6 +3135,83 @@ document.addEventListener("keydown", function(event) {
   flex: 0 0 auto;
   color: #d5a83c;
 }
+  
+/* FOOTER TOTAL VISITORS COUNTER */
+
+.footer-visitors {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 10px;
+  background: #0b1935;
+  color: #ffffff;
+}
+
+.visitors-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+#totalVisitorsCount {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  font-family: Arial, sans-serif;
+  background: #b88916;
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* AADARSH COLLEGE VISITORS COUNTER */
+
+#aadarshVisitorsCounter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: fit-content;
+  margin: 25px auto;
+  padding: 15px 28px;
+  background: #102746;
+  border: 1px solid #D6AE59;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(16, 39, 70, 0.15);
+  color: #fff;
+}
+
+.visitor-counter-icon {
+  font-size: 30px;
+}
+
+.visitor-counter-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.visitor-counter-label {
+  color: #D6AE59;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+#aadarshTotalVisitors {
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  #aadarshVisitorsCounter {
+    padding: 12px 20px;
+  }
+}
+
 </style>
 <script>
 const ASTRE_ADMISSION_API = "https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec";
