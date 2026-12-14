@@ -3589,5 +3589,87 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
 });
 </script>
 
+<!-- AADARSH COLLEGE MAINTENANCE MODE -->
+<div id="aadarshMaintenanceScreen" style="display:none;">
+  <div class="maintenance-content">
+    <h1>AADARSH JUNIOR COLLEGE</h1>
+    <div class="maintenance-icon">⚙️</div>
+    <h2>WEBSITE UNDER MAINTENANCE</h2>
+    <p>మా వెబ్‌సైట్‌ను మరింత మెరుగ్గా తీర్చిదిద్దుతున్నాము.</p>
+    <p>దయచేసి కొంత సమయం వేచి ఉండండి.</p>
+    <strong>WE WILL BE BACK SOON!</strong>
+    <p>QUALITY EDUCATION • BRIGHT FUTURE</p>
+  </div>
+</div>
+
+<style>
+#aadarshMaintenanceScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999999;
+  background: #102746;
+  color: white;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.maintenance-content {
+  max-width: 650px;
+}
+
+.maintenance-content h1 {
+  color: #e5bd60;
+  font-size: 25px;
+}
+
+.maintenance-icon {
+  font-size: 65px;
+  margin: 25px;
+}
+
+.maintenance-content h2 {
+  color: #e5bd60;
+  font-size: 25px;
+}
+
+.maintenance-content p {
+  line-height: 1.8;
+}
+
+.maintenance-content strong {
+  display: block;
+  margin: 25px 0;
+  color: #e5bd60;
+}
+</style>
+
+<script>
+(function () {
+  const apiURL = "https://script.google.com/macros/s/AKfycbwXXLasbBhprUmj0Ce_DIMLOoskPFUcb3E4_rMd7fX0QiRCCBICqq-g7CbfwbvoAJh9/exec";
+
+  window.aadarshMaintenanceCallback = function (result) {
+    if (result && result.maintenance === true) {
+      const screen = document.getElementById("aadarshMaintenanceScreen");
+      if (screen) {
+        screen.style.display = "flex";
+      }
+    }
+  };
+
+  const script = document.createElement("script");
+  script.src = apiURL + "?callback=aadarshMaintenanceCallback";
+  script.onerror = function () {
+    console.error("Maintenance status could not be loaded.");
+  };
+
+  document.body.appendChild(script);
+})();
+</script>
+<!-- END AADARSH MAINTENANCE MODE -->
+
 </body>
 </html>
