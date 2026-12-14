@@ -3630,48 +3630,116 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
 </div>
 
 <style>
+
 #aadarshMaintenanceScreen {
   position: fixed;
   inset: 0;
   z-index: 99999999;
-  background: #102746;
-  color: white;
+  background: linear-gradient(135deg, #0b1d35, #102746, #183c62);
+  color: #ffffff;
   display: none;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 25px;
+  padding: 22px;
   box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
 .maintenance-content {
-  max-width: 650px;
+  width: 100%;
+  max-width: 720px;
+  background: #ffffff;
+  color: #26364a;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  border: 2px solid #d5a83c;
 }
 
-.maintenance-content h1 {
+.maintenance-header {
+  background: #102746;
+  padding: 30px 18px;
+  border-bottom: 4px solid #d5a83c;
+}
+
+.maintenance-header h1 {
+  color: #ffffff;
+  font-size: 27px;
+  margin: 0 0 10px;
+  letter-spacing: 1px;
+}
+
+.maintenance-header p {
   color: #e5bd60;
-  font-size: 25px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.maintenance-body {
+  padding: 35px 25px;
 }
 
 .maintenance-icon {
-  font-size: 65px;
-  margin: 25px;
+  font-size: 55px;
+  margin-bottom: 15px;
 }
 
-.maintenance-content h2 {
-  color: #e5bd60;
+.maintenance-body h2 {
+  color: #102746;
   font-size: 25px;
+  line-height: 1.4;
+  margin: 10px 0 20px;
 }
 
-.maintenance-content p {
+.maintenance-body p {
+  color: #526174;
+  font-size: 16px;
   line-height: 1.8;
 }
 
-.maintenance-content strong {
+.maintenance-body strong {
   display: block;
+  color: #a77b19;
+  font-size: 16px;
   margin: 25px 0;
-  color: #e5bd60;
 }
+
+.maintenance-divider {
+  width: 75px;
+  height: 3px;
+  background: #d5a83c;
+  margin: 20px auto;
+}
+
+.maintenance-thanks {
+  font-size: 14px !important;
+}
+
+.maintenance-footer {
+  background: #102746;
+  color: #ffffff;
+  padding: 16px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  .maintenance-header h1 {
+    font-size: 21px;
+  }
+
+  .maintenance-body {
+    padding: 25px 18px;
+  }
+
+  .maintenance-body h2 {
+    font-size: 21px;
+  }
+}
+
 </style>
   
 <script>
