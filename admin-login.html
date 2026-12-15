@@ -1,1 +1,166 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AADARSH JUNIOR COLLEGE | Admin Login</title>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #102746;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      padding: 38px 28px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 15px 45px rgba(0,0,0,.25);
+    }
+
+    .login-card h2 {
+      color: #102746;
+      margin-bottom: 8px;
+    }
+
+    .gold-line {
+      width: 65px;
+      height: 4px;
+      background: #d5a83c;
+      margin: 18px auto;
+      border-radius: 5px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    #googleButton {
+      display: flex;
+      justify-content: center;
+      min-height: 45px;
+    }
+
+    #loginStatus {
+      margin-top: 22px;
+      font-size: 14px;
+      color: #102746;
+      min-height: 22px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: #888;
+      font-size: 11px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+
+    <h2>AADARSH JUNIOR COLLEGE</h2>
+
+    <div class="gold-line"></div>
+
+    <h3>ADMIN PORTAL</h3>
+
+    <p class="subtitle">
+      Secure Administrator Login<br>
+      Sign in using your authorized Google Account.
+    </p>
+
+    <div id="googleButton"></div>
+
+    <div id="loginStatus">
+      Loading Google Sign-In...
+    </div>
+
+    <div class="footer">
+      QUALITY EDUCATION • BRIGHT FUTURE
+    </div>
+
+  </div>
+
+  <form id="loginForm"
+        method="POST"
+        action="https://script.google.com/macros/s/AKfycbyxLtnq0aWadQC1W7VDr0Y94CBOPcgTmekB8MTEK8lyiDtA3yKPbzgOp7vUGfqaTOuB_A/exec"
+        target="_top"
+        style="display:none;">
+
+    <input type="hidden"
+           name="credential"
+           id="googleCredential">
+
+  </form>
+
+  <script>
+    const CLIENT_ID =
+      "438524873766-plnkovmc0c8j8jbkljiqqk4ora3slvm2.apps.googleusercontent.com";
+
+    function handleGoogleLogin(response) {
+
+      document.getElementById("loginStatus").innerText =
+        "Verifying your Google Account...";
+
+      document.getElementById("googleCredential").value =
+        response.credential;
+
+      document.getElementById("loginForm").submit();
+    }
+
+    function initializeGoogleLogin() {
+
+      if (!window.google ||
+          !google.accounts ||
+          !google.accounts.id) {
+
+        setTimeout(initializeGoogleLogin, 300);
+        return;
+      }
+
+      google.accounts.id.initialize({
+        client_id: CLIENT_ID,
+        callback: handleGoogleLogin
+      });
+
+      google.accounts.id.renderButton(
+        document.getElementById("googleButton"),
+        {
+          theme: "outline",
+          size: "large",
+          shape: "rectangular",
+          text: "signin_with",
+          width: 300
+        }
+      );
+
+      document.getElementById("loginStatus").innerText =
+        "Sign in with your authorized Google Account.";
+    }
+
+    window.onload = initializeGoogleLogin;
+  </script>
+
+</body>
+</html>
