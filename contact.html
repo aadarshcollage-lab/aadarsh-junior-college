@@ -203,6 +203,56 @@ footer p {
     margin: 6px;
   }
 }
+  .header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 15px;
+}
+
+.college-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  background: white;
+  border-radius: 8px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.header-text {
+  text-align: left;
+}
+
+.header-text h1 {
+  margin: 0;
+  color: #d5a83c;
+}
+
+.header-text p {
+  margin: 6px 0 0;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .header-content {
+    gap: 10px;
+  }
+
+  .college-logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  .header-text h1 {
+    font-size: 19px;
+  }
+
+  .header-text p {
+    font-size: 10px;
+  }
+}
 </style>
 </head>
 
@@ -210,8 +260,18 @@ footer p {
 
 <header>
   <div class="header-content">
-    <h1>AADARSH JUNIOR COLLEGE</h1>
-    <p>QUALITY EDUCATION • BRIGHT FUTURE</p>
+
+    <img
+      src="./aadarsh-college-logo.png.png"
+      alt="Aadarsh Junior College Logo"
+      class="college-logo"
+    >
+
+    <div class="header-text">
+      <h1>AADARSH JUNIOR COLLEGE</h1>
+      <p>QUALITY EDUCATION • BRIGHT FUTURE</p>
+    </div>
+
   </div>
 </header>
 
