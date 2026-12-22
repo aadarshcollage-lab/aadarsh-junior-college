@@ -189,7 +189,55 @@ footer p {
   background: #d5a83c;
   color: #102746;
 }
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 15px;
+}
 
+.college-logo {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  background: white;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+.header-text {
+  text-align: left;
+}
+
+.header-text h1 {
+  margin: 0;
+  color: #d5a83c;
+}
+
+.header-text p {
+  margin: 6px 0 0;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .header-content {
+    gap: 10px;
+  }
+
+  .college-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .header-text h1 {
+    font-size: 19px;
+  }
+
+  .header-text p {
+    font-size: 10px;
+  }
+}
 </style>
 </head>
 
