@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://aadarshcollage-lab.github.io/aadarsh-junior-college/sitemap.xml
