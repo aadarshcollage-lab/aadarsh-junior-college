@@ -3624,7 +3624,7 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
 
 <!-- AADARSH COLLEGE OFFICIAL MAINTENANCE MODE -->
 
-<div id="aadarshMaintenanceScreen" style="display:none;">
+<div id="aadarshMaintenanceScreen" style="display:flex;">
 
   <div class="maintenance-content">
 
@@ -3842,47 +3842,6 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
 
 })();
 
-</script>
-
-<!-- END AADARSH MAINTENANCE MODE -->
-
-
-  // DEVELOPER PREVIEW MODE
-  const params = new URLSearchParams(window.location.search);
-  const isPreview = params.get("preview") === "maintenance";
-
-  // Show Maintenance Design for Preview
-  if (isPreview) {
-    if (screen) {
-      screen.style.display = "flex";
-    }
-    return;
-  }
-
-  // LIVE MAINTENANCE API
-  const apiURL = "https://script.google.com/macros/s/AKfycbwXXLasbBhprUmj0Ce_DIMLOoskPFUcb3E4_rMd7fX0QiRCCBICqq-g7CbfwbvoAJh9/exec";
-
-  window.aadarshMaintenanceCallback = function (result) {
-
-    if (result && result.maintenance === true) {
-      if (screen) {
-        screen.style.display = "flex";
-      }
-    }
-
-  };
-
-  const script = document.createElement("script");
-
-  script.src = apiURL + "?callback=aadarshMaintenanceCallback";
-
-  script.onerror = function () {
-    console.error("Maintenance status could not be loaded.");
-  };
-
-  document.body.appendChild(script);
-
-})();
 </script>
 
 <!-- END AADARSH MAINTENANCE MODE -->
