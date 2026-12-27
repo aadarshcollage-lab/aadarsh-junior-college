@@ -3622,9 +3622,10 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
 </script>
 
 
+
 <!-- AADARSH COLLEGE OFFICIAL MAINTENANCE MODE -->
 
-<div id="aadarshMaintenanceScreen" style="display:none;">
+<div id="aadarshMaintenanceScreen" hidden>
 
   <div class="maintenance-content">
 
@@ -3672,13 +3673,19 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
 
 <style>
 
-#aadarshMaintenanceScreen {
+/* HIDE MAINTENANCE SCREEN BY DEFAULT */
+
+#aadarshMaintenanceScreen[hidden] {
+  display: none !important;
+}
+
+#aadarshMaintenanceScreen:not([hidden]) {
   position: fixed;
   inset: 0;
   z-index: 99999999;
   background: linear-gradient(135deg, #0b1d35, #102746, #183c62);
   color: #ffffff;
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -3813,28 +3820,48 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
     return;
   }
 
-  window.aadarshMaintenanceCallback = function (result) {
+  // HIDE SCREEN UNTIL API RESPONSE
+
+  screen.hidden = true;
+
+  const callbackName =
+    "aadarshMaintenanceCallback";
+
+  window[callbackName] = function (result) {
 
     console.log("Maintenance Status:", result);
 
     const enabled =
       result &&
-      String(result.maintenance).trim().toLowerCase() === "true";
+      String(result.maintenance)
+        .trim()
+        .toLowerCase() === "true";
 
-    screen.style.display = enabled ? "flex" : "none";
+    screen.hidden = !enabled;
+
+    console.log(
+      "Maintenance Screen:",
+      enabled ? "ENABLED" : "DISABLED"
+    );
 
   };
+
+  // LOAD MAINTENANCE STATUS
 
   const script = document.createElement("script");
 
   script.src =
     apiURL +
-    "?callback=aadarshMaintenanceCallback&_=" +
+    "?callback=" +
+    callbackName +
+    "&_=" +
     Date.now();
 
   script.onerror = function () {
 
-    console.error("Maintenance API could not be loaded.");
+    console.error(
+      "Maintenance API could not be loaded."
+    );
 
   };
 
