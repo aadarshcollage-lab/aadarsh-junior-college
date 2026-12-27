@@ -3621,6 +3621,7 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
 });
 </script>
 
+
 <!-- AADARSH COLLEGE OFFICIAL MAINTENANCE MODE -->
 
 <div id="aadarshMaintenanceScreen" style="display:none;">
@@ -3628,12 +3629,16 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
   <div class="maintenance-content">
 
     <div class="maintenance-header">
+
       <img
-  src="https://drive.google.com/thumbnail?id=1hZv-8FheVOOqJkCd2-tJeLsAjuJxSi8k"
-  alt="Aadarsh Junior College Logo"
-  class="maintenance-logo">
+        src="https://drive.google.com/thumbnail?id=1hZv-8FheVOOqJkCd2-tJeLsAjuJxSi8k"
+        alt="Aadarsh Junior College Logo"
+        class="maintenance-logo">
+
       <h1>AADARSH JUNIOR COLLEGE</h1>
+
       <p>QUALITY EDUCATION • BRIGHT FUTURE</p>
+
     </div>
 
     <div class="maintenance-body">
@@ -3692,6 +3697,7 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
   box-shadow: 0 20px 60px rgba(0,0,0,0.35);
   border: 2px solid #d5a83c;
 }
+
 .maintenance-logo {
   width: 110px;
   height: 110px;
@@ -3701,6 +3707,7 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
   background: transparent;
   mix-blend-mode: screen;
 }
+
 .maintenance-header {
   background: #102746;
   padding: 30px 18px;
@@ -3771,6 +3778,7 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
 }
 
 @media (max-width: 600px) {
+
   .maintenance-header h1 {
     font-size: 21px;
   }
@@ -3782,14 +3790,62 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
   .maintenance-body h2 {
     font-size: 21px;
   }
+
 }
 
 </style>
-  
+
+<!-- LIVE MAINTENANCE API -->
+
 <script>
+
 (function () {
 
-  const screen = document.getElementById("aadarshMaintenanceScreen");
+  const screen = document.getElementById(
+    "aadarshMaintenanceScreen"
+  );
+
+  const apiURL =
+    "https://script.google.com/macros/s/AKfycbwXXLasbBhprUmj0Ce_DIMLOoskPFUcb3E4_rMd7fX0QiRCCBICqq-g7CbfwbvoAJh9/exec";
+
+  if (!screen) {
+    console.error("Maintenance screen not found.");
+    return;
+  }
+
+  window.aadarshMaintenanceCallback = function (result) {
+
+    console.log("Maintenance Status:", result);
+
+    const enabled =
+      result &&
+      String(result.maintenance).trim().toLowerCase() === "true";
+
+    screen.style.display = enabled ? "flex" : "none";
+
+  };
+
+  const script = document.createElement("script");
+
+  script.src =
+    apiURL +
+    "?callback=aadarshMaintenanceCallback&_=" +
+    Date.now();
+
+  script.onerror = function () {
+
+    console.error("Maintenance API could not be loaded.");
+
+  };
+
+  document.body.appendChild(script);
+
+})();
+
+</script>
+
+<!-- END AADARSH MAINTENANCE MODE -->
+
 
   // DEVELOPER PREVIEW MODE
   const params = new URLSearchParams(window.location.search);
