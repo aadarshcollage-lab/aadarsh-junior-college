@@ -908,22 +908,44 @@ footer {
     font-size: 10px;
   }
 }
-  /* FINAL HEADER ALIGNMENT FIX */
+
+/* =================================
+   AADARSH PREMIUM COLLEGE HEADER
+================================= */
 
 header {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  gap: 18px !important;
-  padding: 15px 5% !important;
+  gap: 22px !important;
+
+  width: 100%;
+  padding: 18px 6% !important;
+
+  background: linear-gradient(
+    110deg,
+    #102746,
+    #183b60
+  );
+
+  color: white;
+  border-bottom: 4px solid #d5a83c;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+  box-sizing: border-box;
 }
 
 header .logo {
-  width: 80px !important;
-  height: 80px !important;
+  width: 82px !important;
+  height: 82px !important;
   object-fit: contain;
+  object-position: center;
   flex-shrink: 0;
+
+  background: white;
+  border-radius: 12px;
+  padding: 5px;
+  box-sizing: border-box;
 }
 
 header > div {
@@ -932,6 +954,47 @@ header > div {
   align-items: flex-start;
   justify-content: center;
 }
+
+header h1 {
+  color: white !important;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 0 0 5px;
+}
+
+header p {
+  color: #e5bd60 !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 3px 0;
+}
+
+/* MOBILE HEADER */
+
+@media(max-width:600px) {
+  header {
+    padding: 13px 4% !important;
+    gap: 12px !important;
+  }
+
+  header .logo {
+    width: 65px !important;
+    height: 65px !important;
+  }
+
+  header h1 {
+    font-size: 16px;
+    letter-spacing: 0.3px;
+  }
+
+  header p {
+    font-size: 9px;
+    letter-spacing: 0.3px;
+  }
+}
+
 </style>
 </head>
 
