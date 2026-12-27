@@ -88,7 +88,8 @@ header .logo {
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-
+  background-size: 110% auto;
+animation: heroZoom 20s ease-in-out infinite alternate;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -994,7 +995,17 @@ header p {
     letter-spacing: 0.3px;
   }
 }
+/* HERO BUILDING SLOW ZOOM ANIMATION */
 
+@keyframes heroZoom {
+  0% {
+    background-size: 110% auto;
+  }
+
+  100% {
+    background-size: 100% auto;
+  }
+}
 </style>
 </head>
 
