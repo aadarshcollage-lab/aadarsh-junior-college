@@ -56,120 +56,52 @@ html {
 }
 
 section,
-.hero {
-  scroll-margin-top: 75px;
-}
-body {
-  background: #f5f7fb;
-  color: #26364a;
-}
+/* PROFESSIONAL COLLEGE HERO */
 
-header {
-  background: white;
-  padding: 16px 7%;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  box-shadow: 0 2px 12px #0001;
-}
-
-
-.logo {
-  width: 85px;
-  height: 85px;
-  object-fit: contain;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-  outline: none !important;
-  flex-shrink: 0;
-}
-
-header h1 {
-  color: #102746;
-  font-size: 23px;
-}
-
-header {
-  border-bottom: 3px solid #d5a83c;
-}
-
-.logo {
-  border: 2px solid #d5a83c;
-  padding: 3px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-}
-header p {
-  color: #b58b2b;
-  font-size: 12px;
-  margin-top: 6px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-nav {
-  background: #102746;
-  padding: 16px 7%;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 28px;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-nav a:hover {
-  color: #e5bd60;
-}
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
-}
-
-nav a {
-  transition: all 0.3s ease;
-  padding: 5px 0;
-}
-
-nav a:hover {
-  color: #e5bd60;
-  transform: translateY(-2px);
-}
 .hero {
   min-height: 520px;
 
   background:
     linear-gradient(
-      rgba(7,27,53,0.35),
-      rgba(7,27,53,0.55)
+      90deg,
+      rgba(7,27,53,0.88) 0%,
+      rgba(7,27,53,0.65) 42%,
+      rgba(7,27,53,0.05) 100%
     ),
     url('./college-building.png');
 
-  background-position: center 42%;
-  background-size: 100% auto;
+  background-position: center;
+  background-size: cover;
   background-repeat: no-repeat;
 
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+  justify-content: flex-start;
+
+  text-align: left;
   color: white;
-  padding: 40px 20px;
+  padding: 60px 7%;
 }
 
-.hero h2 {
-  font-size: clamp(30px, 5vw, 52px);
+.hero > div {
+  max-width: 550px;
+}
+.hero-tag {
+  display: inline-block;
+  background: #d5a83c;
+  color: #102746 !important;
+  font-size: 13px !important;
   font-weight: bold;
+  letter-spacing: 1.5px;
+  padding: 9px 16px;
+  border-radius: 3px;
   margin-bottom: 18px;
+}
+.hero h2 {
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 20px;
   color: white;
 }
 
@@ -178,33 +110,24 @@ nav a:hover {
   line-height: 1.7;
   color: white;
 }
-
-.btn {
+  .hero .btn {
   display: inline-block;
-  margin-top: 25px;
   background: #d5a83c;
   color: #102746;
-  padding: 14px 28px;
-  border-radius: 5px;
+  padding: 15px 30px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
   text-decoration: none;
-  font-weight: bold;
-}
-.btn {
+  margin-top: 22px;
   transition: all 0.3s ease;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.25);
-}
-.hero {
-  animation: heroZoomOut 3s ease-out forwards;
 }
 
-@keyframes heroZoomOut {
-  from {
-    background-size: 105% auto;
-  }
-
-  to {
-    background-size: 100% auto;
-  }
+.hero .btn:hover {
+  background: white;
+  color: #102746;
+  transform: translateY(-3px);
 }
 .btn:hover {
   background: #ffffff;
@@ -340,9 +263,35 @@ section {
   }
 
   .hero {
-    min-height: 390px;
+    min-height: 430px;
+    padding: 45px 6%;
+    background-position: center;
+    background-size: cover;
   }
 
+  .hero > div {
+    max-width: 100%;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .hero-tag {
+    font-size: 11px !important;
+    padding: 8px 12px;
+  }
+
+  .hero .btn {
+    padding: 13px 20px;
+    font-size: 12px;
+  }
   .contact {
     padding: 45px 15px;
   }
@@ -1072,10 +1021,23 @@ footer {
 
 <div class="hero" id="home">
   <div>
-    <h2>WELCOME TO AADARSH JUNIOR COLLEGE</h2>
-    <p>Building Knowledge. Inspiring Excellence.<br>
-    Shaping Tomorrow's Leaders.</p>
-    <a href="#admissions" class="btn">ENQUIRE FOR ADMISSIONS</a>
+
+    <p class="hero-tag">ADMISSIONS OPEN 2027–28</p>
+
+    <h2>
+      Your Future<br>
+      Begins Here.
+    </h2>
+
+    <p>
+      Admissions are now open for Intermediate
+      M.P.C & BI.P.C at Aadarsh Junior College.
+    </p>
+
+    <a href="#admissions" class="btn">
+      APPLY FOR ADMISSION →
+    </a>
+
   </div>
 </div>
 
