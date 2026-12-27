@@ -54,8 +54,14 @@
 html {
   scroll-behavior: smooth;
 }
+/* COLLEGE HEADER LOGO SIZE FIX */
 
-section,
+header .logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
 /* PROFESSIONAL COLLEGE HERO */
 
 .hero {
@@ -176,6 +182,11 @@ section {
 
 .about p {
   color: #475569;
+}
+  /* COURSES SECTION BACKGROUND FIX */
+#courses {
+  background: #f4f7fb;
+  background-image: none;
 }
 .course-container {
   display: grid;
