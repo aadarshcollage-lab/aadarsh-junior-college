@@ -7,6 +7,7 @@
 <!-- Performance hints for existing visual assets -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@500;600;700;800&display=optional">
 <link rel="preload" as="image" href="./college-building.png">
 
 <!-- OFFICIAL COLLEGE FAVICON -->
@@ -4546,7 +4547,6 @@ footer { background: var(--aad-emerald-deep) !important; border-top-color: var(-
 
 \n\n<!-- AADARSH PREMIUM EMERALD POLISH -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@500;600;700;800&display=swap');
 
 :root { --aad-emerald:#064b3b; --aad-emerald-deep:#03382d; --aad-gold:#d9bd78; --aad-header-height:112px; }
 html { scroll-padding-top: calc(var(--aad-header-height) + 76px); }
@@ -4859,6 +4859,21 @@ body > header p { font-family:'Montserrat',Arial,sans-serif; }
   .updates-ticker-track,
   .notice-board-track,
   .astre-seal-ring { animation: none !important; }
+}
+
+/* CLS stabilization: reserve the desktop hero's final layout before fonts finish loading. */
+@media (min-width: 601px) {
+  .hero {
+    height: 520px;
+    min-height: 520px;
+  }
+}
+/* Keep the mobile hero content-driven so it can grow safely on narrow screens. */
+@media (max-width: 600px) {
+  .hero {
+    height: auto;
+    min-height: 430px;
+  }
 }
 
 </style>
