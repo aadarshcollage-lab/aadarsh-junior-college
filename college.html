@@ -1062,6 +1062,10 @@ header p {
     <i class="nav-icon">▣</i> ABOUT US
   </a>
 
+  <a href="#leadership">
+    <i class="nav-icon">♙</i> LEADERSHIP
+  </a>
+
   <details class="college-nav-dropdown">
     <summary>
       <i class="nav-icon">▤</i> COURSES
@@ -1194,6 +1198,100 @@ header p {
     environment that empowers students to achieve
     their dreams and build a bright future.
   </p>
+</section>
+
+<!-- ===== AADARSH DIRECTORS SLIDER ===== -->
+<section class="leadership-section" id="leadership">
+  <div class="leadership-heading">
+    <span class="eyebrow">LEADERSHIP &amp; VISION</span>
+    <h2 class="section-title">Meet Our Directors</h2>
+    <p>Guiding Aadarsh Junior College towards academic excellence.</p>
+  </div>
+
+  <div class="director-slider" aria-roledescription="carousel" aria-label="College Directors">
+    <button class="director-arrow director-prev" type="button" aria-label="Previous director" onclick="changeDirector(-1)">&#10094;</button>
+
+    <article class="director-slide is-active" aria-hidden="false">
+      <div class="director-photo director-placeholder" aria-label="Add Director 1 photo">
+        <span>01</span><small>DIRECTOR PHOTO</small>
+      </div>
+      <div class="director-info">
+        <span class="director-kicker">OUR LEADERSHIP</span>
+        <h3>Director 1 Name</h3>
+        <p class="director-designation">DIRECTOR</p>
+        <p class="director-message">“Our commitment is to provide quality education, nurture every student's potential and build a strong foundation for a successful future.”</p>
+      </div>
+    </article>
+
+    <article class="director-slide" aria-hidden="true">
+      <div class="director-photo director-placeholder" aria-label="Add Director 2 photo">
+        <span>02</span><small>DIRECTOR PHOTO</small>
+      </div>
+      <div class="director-info">
+        <span class="director-kicker">OUR LEADERSHIP</span>
+        <h3>Director 2 Name</h3>
+        <p class="director-designation">DIRECTOR</p>
+        <p class="director-message">“We believe that discipline, personal attention and inspiring teaching help students discover their strengths and achieve their ambitions.”</p>
+      </div>
+    </article>
+
+    <article class="director-slide" aria-hidden="true">
+      <div class="director-photo director-placeholder" aria-label="Add Director 3 photo">
+        <span>03</span><small>DIRECTOR PHOTO</small>
+      </div>
+      <div class="director-info">
+        <span class="director-kicker">OUR LEADERSHIP</span>
+        <h3>Director 3 Name</h3>
+        <p class="director-designation">DIRECTOR</p>
+        <p class="director-message">“Our vision is to create a supportive learning environment where knowledge, confidence and character grow together.”</p>
+      </div>
+    </article>
+
+    <button class="director-arrow director-next" type="button" aria-label="Next director" onclick="changeDirector(1)">&#10095;</button>
+  </div>
+
+  <div class="director-controls" aria-label="Choose director slide">
+    <button type="button" class="director-dot active" aria-label="Show director 1" onclick="showDirector(0)"></button>
+    <button type="button" class="director-dot" aria-label="Show director 2" onclick="showDirector(1)"></button>
+    <button type="button" class="director-dot" aria-label="Show director 3" onclick="showDirector(2)"></button>
+    <span id="directorSlideCount">01 / 03</span>
+  </div>
+</section>
+
+<!-- ===== OUR FACULTY ===== -->
+<section class="faculty-section" id="faculty">
+  <div class="faculty-heading">
+    <span class="eyebrow">OUR ACADEMIC TEAM</span>
+    <h2 class="section-title">Meet Our Faculty</h2>
+    <p>Dedicated educators supporting every step of the learning journey.</p>
+  </div>
+
+  <div class="faculty-grid">
+    <article class="faculty-card">
+      <div class="faculty-avatar">P</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">PHYSICS</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">M</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">MATHEMATICS</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">C</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">CHEMISTRY</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">B</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">BIOLOGY</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+  </div>
 </section>
 
 <section id="courses">
@@ -3928,6 +4026,131 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
 
 })();
 
+</script>
+
+<!-- ===== NEW EMERALD & CHAMPAGNE WEBSITE THEME ===== -->
+<style id="aadarsh-emerald-theme">
+:root {
+  --aad-emerald: #123C35;
+  --aad-emerald-deep: #0B2D28;
+  --aad-champagne: #F4F1E8;
+  --aad-muted-gold: #B8A078;
+  --aad-charcoal: #252B29;
+  --aad-text: #46534D;
+}
+body { background: #fff; color: var(--aad-charcoal); }
+header { background: linear-gradient(110deg, var(--aad-emerald-deep), var(--aad-emerald)) !important; border-bottom: 4px solid var(--aad-muted-gold) !important; }
+header p { color: #E5D6B9 !important; }
+.college-main-nav { background: var(--aad-champagne) !important; border-bottom: 1px solid #DED7C8; }
+.college-main-nav > a, .college-main-nav summary { color: var(--aad-emerald) !important; }
+.college-main-nav a:not(.astre-nav-btn)::after { background: var(--aad-muted-gold) !important; }
+.college-dropdown-menu { background: #fff !important; border-top: 3px solid var(--aad-muted-gold) !important; }
+.college-dropdown-menu a:hover { background: var(--aad-champagne) !important; color: var(--aad-emerald) !important; }
+.mobile-menu-toggle { background: var(--aad-emerald) !important; border-bottom-color: var(--aad-muted-gold) !important; }
+.hero { background-image: linear-gradient(90deg, rgba(8,42,36,.91) 0%, rgba(18,60,53,.72) 48%, rgba(18,60,53,.12) 100%), url('./college-building.png') !important; }
+.hero-tag, .hero .btn { background: var(--aad-muted-gold) !important; color: #17231F !important; }
+.hero .btn:hover { background: var(--aad-champagne) !important; color: var(--aad-emerald) !important; }
+.section-title { color: var(--aad-emerald) !important; }
+.about { background: #fff !important; }
+.about .section-title::after { background: var(--aad-muted-gold) !important; }
+#courses { background: var(--aad-champagne) !important; }
+.course-card { border-bottom-color: var(--aad-muted-gold) !important; }
+.course-card h3 { color: var(--aad-emerald) !important; }
+.course-card:hover { border-bottom-color: var(--aad-emerald) !important; }
+.admission { background: linear-gradient(135deg, var(--aad-emerald-deep), var(--aad-emerald)) !important; }
+.admission h2 { color: #E5D6B9 !important; }
+.admission .btn { background: var(--aad-muted-gold) !important; color: #17231F !important; }
+.admission .btn:hover { background: var(--aad-champagne) !important; color: var(--aad-emerald) !important; }
+.contact { background: #fff !important; }
+footer { background: var(--aad-emerald-deep) !important; border-top-color: var(--aad-muted-gold) !important; }
+.footer-column h3, .footer-tagline, .footer-column a:hover { color: #D8C6A5 !important; }
+.footer-bottom { border-top-color: rgba(244,241,232,.25) !important; }
+.college-notice { background: var(--aad-emerald-deep) !important; border-bottom-color: var(--aad-muted-gold) !important; }
+.notice-title { background: var(--aad-muted-gold) !important; color: var(--aad-charcoal) !important; }
+.notice-board-heading { color: var(--aad-emerald) !important; }
+.notice-board-heading span { color: var(--aad-muted-gold) !important; }
+.notice-board-header { background: var(--aad-emerald) !important; }
+.notice-board-label { color: #fff !important; }
+.notice-board-tabs button.active { background: var(--aad-muted-gold) !important; color: var(--aad-charcoal) !important; }
+.notice-arrow, .notice-next { color: var(--aad-muted-gold) !important; }
+.notice-board-item > span:nth-child(2) { color: var(--aad-emerald) !important; }
+.admin-nav-btn { background: var(--aad-muted-gold) !important; color: var(--aad-charcoal) !important; }
+
+/* Directors */
+.leadership-section { background: var(--aad-champagne) !important; padding: 76px 7% !important; }
+.leadership-heading, .faculty-heading { max-width: 760px; margin: 0 auto 34px; text-align: center; }
+.eyebrow { display: inline-block; color: #927A54; font-size: 11px; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; }
+.leadership-heading .section-title, .faculty-heading .section-title { margin-bottom: 12px; }
+.leadership-heading > p, .faculty-heading > p { color: var(--aad-text); line-height: 1.7; }
+.director-slider { position: relative; max-width: 940px; min-height: 350px; margin: 0 auto; padding: 28px 62px; display: flex; align-items: center; background: #fff; border: 1px solid #E4DDCF; border-radius: 18px; box-shadow: 0 16px 45px rgba(25,45,38,.09); overflow: hidden; }
+.director-slide { display: none; width: 100%; grid-template-columns: minmax(180px, 270px) 1fr; align-items: center; gap: 38px; animation: directorFade .45s ease; }
+.director-slide.is-active { display: grid; }
+.director-photo { width: 100%; min-height: 270px; border-radius: 13px; overflow: hidden; }
+.director-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, #D9E4DE, #F4F1E8); border: 1px solid #D7DCCF; color: var(--aad-emerald); }
+.director-placeholder span { font-family: Georgia, serif; font-size: 76px; font-weight: 700; opacity: .8; }
+.director-placeholder small { margin-top: 8px; color: #6C796F; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
+.director-info { text-align: left; }
+.director-kicker { color: #927A54; font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+.director-info h3 { color: var(--aad-emerald); font-family: Georgia, serif; font-size: clamp(25px, 3vw, 36px); margin: 13px 0 7px; }
+.director-designation { color: #927A54 !important; font-size: 12px; font-weight: 800; letter-spacing: 1.6px; margin-bottom: 20px !important; }
+.director-message { color: var(--aad-text); font-family: Georgia, serif; font-size: 17px; line-height: 1.8; }
+.director-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: 1px solid #D8CBB5; border-radius: 50%; background: var(--aad-emerald); color: #fff; font-size: 17px; cursor: pointer; z-index: 2; transition: .2s ease; }
+.director-arrow:hover { background: var(--aad-muted-gold); color: var(--aad-charcoal); }
+.director-prev { left: 12px; } .director-next { right: 12px; }
+.director-controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 22px; }
+.director-dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #C8C2B5; cursor: pointer; }
+.director-dot.active { width: 25px; border-radius: 10px; background: var(--aad-emerald); }
+#directorSlideCount { margin-left: 8px; color: #6B756E; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+@keyframes directorFade { from { opacity: .25; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+
+/* Faculty */
+.faculty-section { background: #fff !important; padding: 76px 7% !important; }
+.faculty-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 22px; max-width: 1120px; margin: 0 auto; }
+.faculty-card { padding: 28px 18px 25px; text-align: center; background: #fff; border: 1px solid #E8E5DC; border-radius: 14px; box-shadow: 0 8px 25px rgba(25,45,38,.055); transition: transform .25s ease, box-shadow .25s ease; }
+.faculty-card:hover { transform: translateY(-6px); box-shadow: 0 15px 32px rgba(25,45,38,.11); }
+.faculty-avatar { width: 112px; height: 112px; display: grid; place-items: center; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(145deg, var(--aad-emerald), #2E6559); border: 5px solid var(--aad-champagne); color: #F4F1E8; font-family: Georgia, serif; font-size: 43px; }
+.faculty-card h3 { color: var(--aad-emerald); font-size: 17px; margin-bottom: 9px; }
+.faculty-subject { color: #927A54; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; margin-bottom: 6px; }
+.faculty-role { color: #78827B; font-size: 13px; }
+@media(max-width:800px) { .faculty-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .director-slider { padding: 22px 52px; } .director-slide { gap: 22px; grid-template-columns: minmax(140px,220px) 1fr; } }
+@media(max-width:560px) { .leadership-section, .faculty-section { padding: 54px 16px !important; } .director-slider { padding: 54px 16px 22px; min-height: 0; } .director-slide, .director-slide.is-active { grid-template-columns: 1fr; gap: 20px; } .director-photo { width: min(100%,230px); min-height: 190px; margin: 0 auto; } .director-placeholder span { font-size: 58px; } .director-info { text-align: center; } .director-message { font-size: 15px; } .director-arrow { top: 22px; transform: none; width: 34px; height: 34px; } .director-prev { left: 16px; } .director-next { right: 16px; } .faculty-grid { gap: 12px; } .faculty-card { padding: 20px 10px; } .faculty-avatar { width: 82px; height: 82px; font-size: 32px; } .faculty-card h3 { font-size: 14px; } }
+@media(prefers-reduced-motion:reduce) { .director-slide { animation: none; } }
+</style>
+
+<!-- THREE-DIRECTOR AUTO SLIDER -->
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.director-slide'));
+  const dots = Array.from(document.querySelectorAll('.director-dot'));
+  const count = document.getElementById('directorSlideCount');
+  const slider = document.querySelector('.director-slider');
+  if (!slides.length) return;
+  let current = 0;
+  let timer = null;
+  function renderDirector(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+    if (count) count.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+  }
+  window.showDirector = function (index) { renderDirector(index); restartTimer(); };
+  window.changeDirector = function (step) { renderDirector(current + step); restartTimer(); };
+  function stopTimer() { if (timer) clearInterval(timer); timer = null; }
+  function startTimer() { stopTimer(); timer = setInterval(() => renderDirector(current + 1), 5000); }
+  function restartTimer() { startTimer(); }
+  if (slider) {
+    slider.addEventListener('mouseenter', stopTimer);
+    slider.addEventListener('mouseleave', startTimer);
+    slider.addEventListener('focusin', stopTimer);
+    slider.addEventListener('focusout', startTimer);
+  }
+  renderDirector(0);
+  startTimer();
+})();
 </script>
 
 <!-- END AADARSH MAINTENANCE MODE -->
