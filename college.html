@@ -1030,6 +1030,20 @@ header p {
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
+
+/* Second Faculty section: responsive horizontal carousel */
+#faculty-team-two .faculty-slider-shell { position:relative; max-width:1120px; margin:0 auto; padding:0 52px; }
+#faculty-team-two .faculty-slider-viewport { overflow:hidden; width:100%; padding:8px 2px 22px; }
+#faculty-team-two .faculty-slider-track { display:flex; flex-wrap:nowrap; gap:22px; max-width:none; margin:0; transition:transform .55s cubic-bezier(.22,.7,.2,1); will-change:transform; }
+#faculty-team-two .faculty-slider-track .faculty-card { flex:0 0 calc((100% - 66px)/4); min-width:0; box-sizing:border-box; }
+#faculty-team-two .faculty-slider-arrow { position:absolute; z-index:2; top:45%; transform:translateY(-50%); width:40px; height:40px; border:0; border-radius:50%; background:var(--aad-emerald); color:#fff; font-size:18px; cursor:pointer; box-shadow:0 5px 16px rgba(25,45,38,.18); transition:background .2s, transform .2s; }
+#faculty-team-two .faculty-slider-arrow:hover { background:var(--aad-muted-gold); color:var(--aad-charcoal); }
+#faculty-team-two .faculty-slider-prev { left:0; } #faculty-team-two .faculty-slider-next { right:0; }
+#faculty-team-two .faculty-slider-status { text-align:center; color:#78827B; font-size:11px; font-weight:800; letter-spacing:1px; }
+@media(max-width:800px) { #faculty-team-two .faculty-slider-track .faculty-card { flex-basis:calc((100% - 22px)/2); } }
+@media(max-width:560px) { #faculty-team-two .faculty-slider-shell { padding:0 38px; } #faculty-team-two .faculty-slider-track { gap:12px; } #faculty-team-two .faculty-slider-track .faculty-card { flex-basis:100%; } #faculty-team-two .faculty-slider-arrow { width:32px; height:32px; font-size:15px; } }
+@media(prefers-reduced-motion:reduce) { #faculty-team-two .faculty-slider-track { transition:none; } }
+
 </style>
 </head>
 
@@ -1261,9 +1275,9 @@ header p {
 <!-- ===== OUR FACULTY ===== -->
 <section class="faculty-section" id="faculty">
   <div class="faculty-heading">
-    <span class="eyebrow">OUR ACADEMIC TEAM</span>
-    <h2 class="section-title">Meet Our Faculty</h2>
-    <p>Dedicated educators supporting every step of the learning journey.</p>
+    <span class="eyebrow">ACADEMIC LEADERSHIP</span>
+    <h2 class="section-title">Our Heads of Departments</h2>
+    <p>Meet the academic leaders guiding our departments with expertise, commitment and vision.</p>
   </div>
 
   <div class="faculty-grid">
@@ -1271,27 +1285,136 @@ header p {
       <div class="faculty-avatar">P</div>
       <h3>Faculty Name</h3>
       <p class="faculty-subject">PHYSICS</p>
-      <p class="faculty-role">Lecturer</p>
+      <p class="faculty-role">HEAD OF DEPARTMENT</p>
     </article>
     <article class="faculty-card">
       <div class="faculty-avatar">M</div>
       <h3>Faculty Name</h3>
       <p class="faculty-subject">MATHEMATICS</p>
-      <p class="faculty-role">Lecturer</p>
+      <p class="faculty-role">HEAD OF DEPARTMENT</p>
     </article>
     <article class="faculty-card">
       <div class="faculty-avatar">C</div>
       <h3>Faculty Name</h3>
       <p class="faculty-subject">CHEMISTRY</p>
-      <p class="faculty-role">Lecturer</p>
+      <p class="faculty-role">HEAD OF DEPARTMENT</p>
     </article>
     <article class="faculty-card">
       <div class="faculty-avatar">B</div>
       <h3>Faculty Name</h3>
       <p class="faculty-subject">BIOLOGY</p>
-      <p class="faculty-role">Lecturer</p>
+      <p class="faculty-role">HEAD OF DEPARTMENT</p>
     </article>
   </div>
+</section>
+
+<!-- ===== OUR FACULTY - ADDITIONAL TEAM ===== -->
+<section class="faculty-section" id="faculty-team-two">
+  <div class="faculty-heading">
+    <span class="eyebrow">OUR ACADEMIC TEAM</span>
+    <h2 class="section-title">Meet Our Faculty</h2>
+    <p>Experienced educators inspiring students to achieve academic excellence.</p>
+  </div>
+
+  <div class="faculty-slider-shell">
+    <button class="faculty-slider-arrow faculty-slider-prev" type="button" aria-label="Previous faculty" onclick="moveFacultySlider(-1)">&#10094;</button>
+    <div class="faculty-slider-viewport" id="facultySliderViewport">
+      <div class="faculty-grid faculty-slider-track" id="facultySliderTrack">
+    <article class="faculty-card">
+      <div class="faculty-avatar">01</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">02</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">03</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">04</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">05</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">06</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">07</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">08</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">09</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">10</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">11</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">12</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">13</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">14</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+    <article class="faculty-card">
+      <div class="faculty-avatar">15</div>
+      <h3>Faculty Name</h3>
+      <p class="faculty-subject">SUBJECT</p>
+      <p class="faculty-role">Lecturer</p>
+    </article>
+      </div>
+    </div>
+    <button class="faculty-slider-arrow faculty-slider-next" type="button" aria-label="Next faculty" onclick="moveFacultySlider(1)">&#10095;</button>
+  </div>
+  <div class="faculty-slider-status" aria-live="polite"><span id="facultySliderCount">01 / 04</span></div>
 </section>
 
 <section id="courses">
@@ -4103,6 +4226,61 @@ footer { background: var(--aad-emerald-deep) !important; border-top-color: var(-
 #directorSlideCount { margin-left: 8px; color: #6B756E; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
 @keyframes directorFade { from { opacity: .25; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
 
+
+
+/* Official academic leadership styling — first faculty section only */
+#faculty {
+  background: linear-gradient(180deg,#f7f5ef 0%,#ffffff 100%) !important;
+  border-top: 1px solid rgba(16,39,70,.08);
+  border-bottom: 1px solid rgba(16,39,70,.08);
+}
+#faculty .faculty-heading .eyebrow {
+  display:inline-block; color:#a17b32; font-size:11px; font-weight:900;
+  letter-spacing:2.5px; text-transform:uppercase; margin-bottom:12px;
+}
+#faculty .faculty-heading .section-title {
+  color:#102746; font-family:Georgia,serif; letter-spacing:-.5px;
+}
+#faculty .faculty-heading > p { color:#657080; }
+#faculty .faculty-grid { gap:20px; }
+#faculty .faculty-card {
+  position:relative; overflow:hidden; padding:32px 20px 27px;
+  background:#fff; border:1px solid #d9d4c8; border-radius:10px;
+  box-shadow:0 12px 30px rgba(16,39,70,.075);
+}
+#faculty .faculty-card::before {
+  content:""; position:absolute; inset:0 0 auto; height:5px;
+  background:linear-gradient(90deg,#102746,#d5a83c,#102746);
+}
+#faculty .faculty-card:hover {
+  transform:translateY(-5px); border-color:#c4a45e;
+  box-shadow:0 18px 36px rgba(16,39,70,.13);
+}
+#faculty .faculty-avatar {
+  width:118px; height:118px; border-radius:8px;
+  background:linear-gradient(145deg,#102746,#24476d);
+  border:3px solid #d5a83c; color:#f8f5ed;
+  font-family:Georgia,serif; font-size:42px;
+  box-shadow:0 5px 15px rgba(16,39,70,.13);
+}
+#faculty .faculty-card h3 {
+  color:#102746; font-family:Georgia,serif; font-size:17px;
+  font-weight:700; margin-bottom:10px;
+}
+#faculty .faculty-subject {
+  color:#96732f; font-size:11px; letter-spacing:1.5px;
+}
+#faculty .faculty-role {
+  display:inline-block; margin-top:8px; padding:7px 11px;
+  color:#102746; background:#f3efe4; border:1px solid #e3d7b8;
+  border-radius:3px; font-size:10px; font-weight:900;
+  letter-spacing:1px;
+}
+@media(max-width:560px) {
+  #faculty .faculty-card { padding:25px 12px 22px; }
+  #faculty .faculty-avatar { width:96px; height:96px; }
+}
+
 /* Faculty */
 .faculty-section { background: #fff !important; padding: 76px 7% !important; }
 .faculty-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 22px; max-width: 1120px; margin: 0 auto; }
@@ -4150,6 +4328,41 @@ footer { background: var(--aad-emerald-deep) !important; border-top-color: var(-
   }
   renderDirector(0);
   startTimer();
+})();
+</script>
+
+
+<!-- SECOND FACULTY AUTO SLIDER -->
+<script>
+(function () {
+  const section = document.getElementById('faculty-team-two');
+  const viewport = document.getElementById('facultySliderViewport');
+  const track = document.getElementById('facultySliderTrack');
+  const count = document.getElementById('facultySliderCount');
+  if (!section || !viewport || !track) return;
+  const cards = Array.from(track.querySelectorAll('.faculty-card'));
+  let page = 0, timer = null;
+  function perView() { return window.matchMedia('(max-width:560px)').matches ? 1 : window.matchMedia('(max-width:800px)').matches ? 2 : 4; }
+  function pages() { return Math.max(1, Math.ceil(cards.length / perView())); }
+  function render() {
+    const visible = perView(), max = pages() - 1;
+    page = Math.max(0, Math.min(page, max));
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    const cardWidth = cards[0] ? cards[0].getBoundingClientRect().width : 0;
+    track.style.transform = `translateX(-${page * visible * (cardWidth + gap)}px)`;
+    if (count) count.textContent = String(page + 1).padStart(2,'0') + ' / ' + String(pages()).padStart(2,'0');
+    const prev = section.querySelector('.faculty-slider-prev'), next = section.querySelector('.faculty-slider-next');
+    if (prev) prev.disabled = max === 0;
+    if (next) next.disabled = max === 0;
+  }
+  window.moveFacultySlider = function (step) { page = (page + step + pages()) % pages(); render(); restart(); };
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  function start() { stop(); if (pages() > 1) timer = setInterval(() => { page = (page + 1) % pages(); render(); }, 5000); }
+  function restart() { start(); }
+  section.addEventListener('mouseenter', stop); section.addEventListener('mouseleave', start);
+  section.addEventListener('focusin', stop); section.addEventListener('focusout', start);
+  window.addEventListener('resize', render);
+  render(); start();
 })();
 </script>
 
