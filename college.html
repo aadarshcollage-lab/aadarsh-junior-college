@@ -2,13 +2,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  
+<meta charset="UTF-8">
+
+<!-- Performance hints for existing visual assets -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="./college-building.png">
+
 <!-- OFFICIAL COLLEGE FAVICON -->
 <link rel="icon"
       type="image/png"
       href="https://aadarshcollage-lab.github.io/aadarsh-junior-college/aadarsh-college-logo.png.png">
-<meta charset="UTF-8">
-
 <!-- VIEWPORT -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -87,9 +91,7 @@ header .logo {
 
   background-position: center;
   background-size: 110% auto;
- animation: heroZoom 20s ease-in-out infinite alternate;
-  background-size: 110% auto;
-animation: heroZoom 20s ease-in-out infinite alternate;
+  animation: heroZoom 20s ease-in-out infinite alternate;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -1206,6 +1208,8 @@ header p {
 
 <header>
   <img class="logo"
+  decoding="async"
+  fetchpriority="high"
   src="./aadarsh-college-logo.png.png"
   alt="Aadarsh College Logo">
 
@@ -1565,6 +1569,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <div class="footer-brand-header">
 
   <img src="https://aadarshcollage-lab.github.io/aadarsh-junior-college/aadarsh-college-logo.png.png"
+       loading="lazy" decoding="async"
        alt="Aadarsh College Logo"
        class="footer-logo">
 
@@ -1766,23 +1771,38 @@ function showNoticeTab(type, button) {
   });
 
   const selectedNotices = noticeData[type] || [];
-  board.innerHTML = "";
+  board.textContent = "";
 
   if (selectedNotices.length === 0) {
-    board.innerHTML = '<p class="notice-empty">No updates available in this category.</p>';
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "notice-empty";
+    emptyMessage.textContent = "No updates available in this category.";
+    board.appendChild(emptyMessage);
     return;
   }
 
-  const makeItems = () => selectedNotices.map(item => `
-    <div class="notice-board-item">
-      <span class="notice-date">${item.date || ""}</span>
-      <span class="notice-text">${item.notice || ""}</span>
-    </div>
-  `).join("");
-
   const track = document.createElement("div");
   track.className = "notice-board-track";
-  track.innerHTML = makeItems() + makeItems();
+
+  // Duplicate the notice group to preserve the existing continuous-scroll presentation.
+  for (let copy = 0; copy < 2; copy++) {
+    selectedNotices.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "notice-board-item";
+
+      const date = document.createElement("span");
+      date.className = "notice-date";
+      date.textContent = item.date == null ? "" : String(item.date);
+
+      const notice = document.createElement("span");
+      notice.className = "notice-text";
+      notice.textContent = item.notice == null ? "" : String(item.notice);
+
+      row.append(date, notice);
+      track.appendChild(row);
+    });
+  }
+
   board.appendChild(track);
   board.scrollTop = 0;
 }
@@ -1820,15 +1840,14 @@ async function loadLiveNotices() {
     }
 
     if (activeNotices.length === 0) {
-      board.innerHTML = "<span>No Active Notices</span>";
+      board.textContent = "No Active Notices";
     }
 
   } catch (error) {
 
     console.error("Notice Board Error:", error);
 
-    board.innerHTML = "<span>Unable to Load Notices: " +
-      error.message + "</span>";
+    board.textContent = "Unable to Load Notices: " + error.message;
 
   }
 
@@ -2134,6 +2153,7 @@ color: white;
 
   <img
     class="astre-seal-logo"
+    loading="lazy" decoding="async"
     src="https://aadarshcollage-lab.github.io/aadarsh-junior-college/aadarsh-college-logo.png.png"
     alt="Aadarsh College">
 
@@ -2145,6 +2165,7 @@ color: white;
   <div class="astre-chat-brand">
 
     <img
+      loading="lazy" decoding="async"
       src="https://aadarshcollage-lab.github.io/aadarsh-junior-college/aadarsh-college-logo.png.png"
       alt="Aadarsh College Logo"
       class="astre-chat-logo">
@@ -2384,7 +2405,7 @@ function sendQuickQuestion(question) {
     🎓 <span>ADMISSION FORM</span>
 </button>
 
-  <a href="https://wa.me/917305016139" target="_blank">
+  <a href="https://wa.me/917305016139" target="_blank" rel="noopener noreferrer">
     💬 <span>WHATSAPP</span>
   </a>
 
@@ -3754,56 +3775,92 @@ const ASTRE_ADMISSION_API = "https://script.google.com/macros/s/AKfycbyWJgiNcHvk
 // ADMISSION STATUS CHECK
 function checkAdmissionStatusUI() {
 
-  const appNumber = document.getElementById('admissionAppNumber').value.trim();
-  const mobile = document.getElementById('admissionMobile').value.trim();
+  const appNumberInput = document.getElementById('admissionAppNumber');
+  const mobileInput = document.getElementById('admissionMobile');
   const result = document.getElementById('admissionStatusResult');
 
+  if (!appNumberInput || !mobileInput || !result) return;
+
+  const appNumber = appNumberInput.value.trim();
+  const mobile = mobileInput.value.trim();
+
   if (!appNumber || !mobile) {
-    result.innerHTML = 'Please enter Application Number and Mobile Number.';
+    result.textContent = 'Please enter Application Number and Mobile Number.';
     return;
   }
 
-  result.innerHTML = 'Checking Admission Status...';
+  result.textContent = 'Checking Admission Status...';
 
-  const callbackName = 'astreCallback_' + Date.now();
+  const callbackName = 'astreCallback_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+  const script = document.createElement('script');
+  let finished = false;
+
+  function cleanup() {
+    if (finished) return;
+    finished = true;
+    delete window[callbackName];
+    script.remove();
+    clearTimeout(timeoutId);
+  }
+
+  function showError(message) {
+    const error = document.createElement('p');
+    error.style.color = 'red';
+    error.textContent = message;
+    result.replaceChildren(error);
+  }
 
   window[callbackName] = function(response) {
-
-    delete window[callbackName];
+    cleanup();
 
     if (!response || !response.success) {
-      result.innerHTML =
-        '<p style="color:red;">' +
-        (response?.message || 'Application details not found.') +
-        '</p>';
+      showError(response && response.message ? String(response.message) : 'Application details not found.');
       return;
     }
 
-    result.innerHTML = `
-      <div style="background:#f0f7ff;padding:15px;border-radius:10px;margin-top:12px;">
-        <h3 style="color:#102746;">Application Details</h3>
-        <p><b>Application No:</b> ${response.applicationNumber || ''}</p>
-        <p><b>Student Name:</b> ${response.studentName || ''}</p>
-        <p><b>Class:</b> ${response.admissionClass || ''}</p>
-        <p><b>Group:</b> ${response.group || ''}</p>
-        <p><b>Status:</b> ${response.applicationStatus || ''}</p>
-      </div>
-    `;
+    const card = document.createElement('div');
+    card.style.cssText = 'background:#f0f7ff;padding:15px;border-radius:10px;margin-top:12px;';
+
+    const heading = document.createElement('h3');
+    heading.style.color = '#102746';
+    heading.textContent = 'Application Details';
+    card.appendChild(heading);
+
+    const fields = [
+      ['Application No:', response.applicationNumber],
+      ['Student Name:', response.studentName],
+      ['Class:', response.admissionClass],
+      ['Group:', response.group],
+      ['Status:', response.applicationStatus]
+    ];
+
+    fields.forEach(([label, value]) => {
+      const paragraph = document.createElement('p');
+      const strong = document.createElement('b');
+      strong.textContent = label + ' ';
+      paragraph.appendChild(strong);
+      paragraph.appendChild(document.createTextNode(value == null ? '' : String(value)));
+      card.appendChild(paragraph);
+    });
+
+    result.replaceChildren(card);
   };
 
-  const script = document.createElement('script');
+  script.onerror = function() {
+    cleanup();
+    showError('Unable to connect. Please try again.');
+  };
+
+  const timeoutId = setTimeout(function() {
+    cleanup();
+    showError('The request timed out. Please try again.');
+  }, 15000);
 
   script.src = ASTRE_ADMISSION_API +
     '?action=checkAdmissionStatus' +
     '&applicationNo=' + encodeURIComponent(appNumber) +
     '&mobile=' + encodeURIComponent(mobile) +
     '&callback=' + callbackName;
-
-  script.onerror = function() {
-    delete window[callbackName];
-    result.innerHTML =
-      '<p style="color:red;">Unable to connect. Please try again.</p>';
-  };
 
   document.body.appendChild(script);
 }
@@ -3877,7 +3934,7 @@ function checkAdmissionStatusUI() {
       src="https://script.google.com/macros/s/AKfycbyWJgiNcHvkU8v2EPJIBc-nYIFEYxZ5Mja1bLDftkxKjZO0lCn-9Uu93K_rhNxSK5vf/exec?page=admission"
       style="width:100%;flex:1;min-height:0;border:none;display:block;"
       title="College Admission Form"
-      loading="eager">
+      loading="lazy">
     </iframe>
 
   </div>
@@ -4030,6 +4087,7 @@ window.addEventListener('resize', function() {
     <div class="maintenance-header">
 
       <img
+        loading="lazy" decoding="async"
         src="https://aadarshcollage-lab.github.io/aadarsh-junior-college/aadarsh-college-logo.png.png"
         alt="Aadarsh Junior College Logo"
         class="maintenance-logo">
@@ -4790,6 +4848,17 @@ body > header p { font-family:'Montserrat',Arial,sans-serif; }
     padding-left: 10px !important;
   }
   .college-main-nav .admin-nav-btn { margin-top: 5px; text-align: left; }
+}
+
+
+
+/* Accessibility: reduce non-essential motion when the visitor requests it. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .hero { animation: none !important; }
+  .updates-ticker-track,
+  .notice-board-track,
+  .astre-seal-ring { animation: none !important; }
 }
 
 </style>
