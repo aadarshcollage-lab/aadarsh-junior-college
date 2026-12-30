@@ -1102,6 +1102,104 @@ header p {
 @media(max-width:560px){.leadership-section{padding:62px 16px!important}.director-slider{border-radius:4px;padding:54px 16px 24px}.director-photo{min-height:205px}#faculty,#faculty-team-two{padding-top:62px!important;padding-bottom:62px!important}#faculty .faculty-card{padding:27px 12px 23px}}
 </style>
 
+
+<style>
+/* FINAL REFINEMENTS: LIVE UPDATES, FACULTY NAV, CONTACT SECTION */
+/* Keep the updates strip clean while the live spreadsheet data is loading. */
+#liveUpdatesBoard:empty {
+  min-height: 28px;
+  visibility: hidden;
+}
+#liveUpdatesBoard:not(:empty) {
+  visibility: visible;
+}
+
+/* OUR FACULTY should look like a normal navigation item until hovered/focused. */
+.college-main-nav .faculty-nav-btn,
+.college-main-nav .faculty-nav-btn:link,
+.college-main-nav .faculty-nav-btn:visited {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #164b3b !important;
+  box-shadow: none !important;
+}
+.college-main-nav .faculty-nav-btn:hover,
+.college-main-nav .faculty-nav-btn:focus-visible {
+  background: #edf5f0 !important;
+  border-color: #d9e8df !important;
+  color: #075541 !important;
+  box-shadow: 0 4px 12px rgba(7,85,65,.09) !important;
+}
+
+/* Premium Contact Us section */
+.contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(54px, 7vw, 82px) 20px !important;
+  background: linear-gradient(145deg, #f4f7f2 0%, #fffefa 52%, #edf4ef 100%) !important;
+  border-top: 1px solid #e0e8df;
+}
+.contact::before,
+.contact::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 210px;
+  height: 210px;
+  border: 1px solid rgba(184,160,120,.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.contact::before { top: -125px; left: -75px; }
+.contact::after { right: -90px; bottom: -135px; }
+.contact .section-title {
+  display: inline-block;
+  position: relative;
+  margin-bottom: 30px;
+  padding: 0 0 14px !important;
+  color: #123c35 !important;
+  font-family: Georgia, serif !important;
+  font-size: clamp(27px, 3vw, 38px) !important;
+  letter-spacing: .4px;
+}
+.contact .section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 64px;
+  height: 3px;
+  border-radius: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #123c35, #c5a66b);
+}
+.contact p {
+  width: min(100%, 620px);
+  margin: 10px auto !important;
+  padding: 14px 18px;
+  border: 1px solid #e1e8df;
+  border-left: 3px solid #b8a078;
+  border-radius: 8px;
+  background: rgba(255,255,255,.88);
+  color: #42564d;
+  font-size: 15px;
+  line-height: 1.65;
+  text-align: left;
+  box-shadow: 0 5px 16px rgba(18,60,53,.045);
+}
+.contact p:first-of-type {
+  color: #123c35;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+@media (max-width: 600px) {
+  .contact { padding: 48px 16px !important; }
+  .contact p { padding: 12px 14px; font-size: 13px; }
+}
+</style>
+
 </head>
 
 <body>
@@ -1120,10 +1218,13 @@ header p {
 
 
 <button class="mobile-menu-toggle"
-        onclick="document.querySelector('.college-main-nav').classList.toggle('mobile-open')">
-  ☰ MENU
+        type="button"
+        aria-controls="collegeMainNavigation"
+        aria-expanded="false"
+        onclick="toggleCollegeMobileMenu(this)">
+  <span class="mobile-menu-label">☰ MENU</span>
 </button>
-<nav class="college-main-nav">
+<nav class="college-main-nav" id="collegeMainNavigation">
 
   <a href="#home">
     <i class="nav-icon">⌂</i> HOME
@@ -1192,9 +1293,7 @@ header p {
   </div>
 
   <div class="notice-content">
-    <div class="notice-scroll" id="liveUpdatesBoard">
-      <span>📢 Loading Latest Notices...</span>
-    </div>
+    <div class="notice-scroll" id="liveUpdatesBoard" aria-live="polite" aria-label="Latest college updates"></div>
   </div>
 
 </div>
@@ -1451,7 +1550,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <p><b>AADARSH JUNIOR COLLEGE</b></p>
   <p>80 Feet Road, Srikakulam, Andhra Pradesh</p>
   <p>Phone: 7305016139 / 7075088016</p>
-  <p>Email: aadarshcollage@gmail.com</p>
+  <p>Email: aadarshjuniorcollege@gmail.com</p>
 </section>
 
 
@@ -3866,6 +3965,60 @@ document.querySelectorAll('.college-nav-dropdown').forEach(function(menu) {
 });
 </script>
 
+<script>
+/* Mobile navigation open/close behavior */
+function toggleCollegeMobileMenu(button) {
+  const nav = document.getElementById('collegeMainNavigation');
+  if (!nav || !button) return;
+  const isOpen = nav.classList.toggle('mobile-open');
+  button.setAttribute('aria-expanded', String(isOpen));
+  const label = button.querySelector('.mobile-menu-label');
+  if (label) label.textContent = isOpen ? '✕ CLOSE MENU' : '☰ MENU';
+  if (!isOpen) {
+    nav.querySelectorAll('.college-nav-dropdown[open]').forEach(function(item) {
+      item.removeAttribute('open');
+    });
+  }
+}
+
+document.addEventListener('click', function(event) {
+  if (window.innerWidth > 768) return;
+  const nav = document.getElementById('collegeMainNavigation');
+  const toggle = document.querySelector('.mobile-menu-toggle');
+  if (!nav || !toggle) return;
+
+  if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+    nav.classList.remove('mobile-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    const label = toggle.querySelector('.mobile-menu-label');
+    if (label) label.textContent = '☰ MENU';
+    nav.querySelectorAll('.college-nav-dropdown[open]').forEach(function(item) {
+      item.removeAttribute('open');
+    });
+  }
+
+  if (event.target.closest('#collegeMainNavigation a')) {
+    nav.classList.remove('mobile-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    const label = toggle.querySelector('.mobile-menu-label');
+    if (label) label.textContent = '☰ MENU';
+  }
+});
+
+window.addEventListener('resize', function() {
+  if (window.innerWidth > 768) {
+    const nav = document.getElementById('collegeMainNavigation');
+    const toggle = document.querySelector('.mobile-menu-toggle');
+    if (nav && toggle) {
+      nav.classList.remove('mobile-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      const label = toggle.querySelector('.mobile-menu-label');
+      if (label) label.textContent = '☰ MENU';
+    }
+  }
+});
+</script>
+
 
 
 <!-- AADARSH COLLEGE OFFICIAL MAINTENANCE MODE -->
@@ -4507,6 +4660,136 @@ body > header p { font-family:'Montserrat',Arial,sans-serif; }
     border-radius: 6px !important;
   }
   .college-main-nav .college-nav-dropdown[open] > .college-dropdown-menu { display: block !important; }
+}
+
+
+
+/* ===== FINAL RESPONSIVE COLLEGE NAVIGATION FIX ===== */
+.college-main-nav {
+  position: relative;
+  z-index: 10000;
+  overflow: visible;
+}
+.college-main-nav .college-nav-dropdown { position: relative; }
+.college-main-nav .college-dropdown-menu {
+  top: 100% !important;
+  margin-top: 0 !important;
+  display: none;
+  min-width: 220px;
+  max-width: min(280px, 90vw);
+  box-sizing: border-box;
+}
+.college-main-nav .college-nav-dropdown[open] > .college-dropdown-menu,
+.college-main-nav .college-nav-dropdown:hover > .college-dropdown-menu,
+.college-main-nav .college-nav-dropdown:focus-within > .college-dropdown-menu {
+  display: block;
+}
+@media (min-width: 769px) {
+  .college-main-nav .college-nav-dropdown > .college-dropdown-menu::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: -8px; height: 8px;
+  }
+}
+.mobile-menu-toggle { display: none; }
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 12px 18px !important;
+    background: #102746 !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-bottom: 3px solid #d5a83c !important;
+    font-size: 14px !important;
+    font-weight: 700;
+    letter-spacing: .5px;
+    cursor: pointer;
+  }
+  .college-main-nav {
+    display: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-height: min(72vh, 560px);
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box;
+    padding: 7px 12px 12px !important;
+    background: #fff !important;
+    border-bottom: 2px solid #d5a83c;
+    box-shadow: 0 10px 22px rgba(16,39,70,.14);
+  }
+  .college-main-nav.mobile-open { display: flex !important; }
+  .college-main-nav > a,
+  .college-main-nav > details,
+  .college-main-nav > details > summary {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 44px;
+    box-sizing: border-box !important;
+  }
+  .college-main-nav > a,
+  .college-main-nav > details > summary {
+    display: flex !important;
+    align-items: center;
+    padding: 11px 10px !important;
+    gap: 10px !important;
+    font-size: 13px !important;
+    line-height: 1.35;
+    white-space: normal !important;
+    border-bottom: 1px solid #edf0f4;
+  }
+  .college-main-nav .nav-icon {
+    flex: 0 0 20px;
+    font-size: 17px;
+    text-align: center;
+  }
+  .college-main-nav .college-nav-dropdown {
+    position: static !important;
+    display: block;
+  }
+  .college-main-nav .college-dropdown-menu {
+    position: static !important;
+    display: none;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 4px 0 7px 28px !important;
+    border-top: 0 !important;
+    border-left: 2px solid #d5a83c;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #f7f9fc !important;
+  }
+  .college-main-nav .college-nav-dropdown[open] > .college-dropdown-menu {
+    display: block !important;
+  }
+  .college-main-nav .college-dropdown-menu a {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 10px 12px !important;
+    font-size: 12px !important;
+    line-height: 1.4;
+    white-space: normal !important;
+    border-bottom: 1px solid #e9edf2;
+  }
+  .college-main-nav .astre-nav-btn {
+    border-left: 0 !important;
+    padding-left: 10px !important;
+  }
+  .college-main-nav .admin-nav-btn { margin-top: 5px; text-align: left; }
 }
 
 </style>
