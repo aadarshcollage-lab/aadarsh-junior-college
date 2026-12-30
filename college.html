@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@500;600;700;800&display=optional">
-<link rel="preload" as="image" href="./college-building.png">
+<link rel="preload" as="image" href="./college-building.webp">
 
 <!-- OFFICIAL COLLEGE FAVICON -->
 <link rel="icon"
@@ -88,7 +88,7 @@ header .logo {
       rgba(7,27,53,0.65) 42%,
       rgba(7,27,53,0.05) 100%
     ),
-    url('./college-building.png');
+    url('./college-building.webp');
 
   background-position: center;
   background-size: 110% auto;
@@ -1211,7 +1211,7 @@ header p {
   <img class="logo"
   decoding="async"
   fetchpriority="high"
-  src="./aadarsh-college-logo.png.png"
+  src="./aadarsh-college-logo.webp"
   alt="Aadarsh College Logo">
 
   <div>
@@ -1555,7 +1555,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <p><b>AADARSH JUNIOR COLLEGE</b></p>
   <p>80 Feet Road, Srikakulam, Andhra Pradesh</p>
   <p>Phone: 7305016139 / 7075088016</p>
-  <p>Email: aadarshjuniorcollege@gmail.com</p>
+  <p>Email: aadarshcollage@gmail.com</p>
 </section>
 
 
@@ -1569,7 +1569,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div class="footer-brand-header">
 
-  <img src="https://aadarshcollage-lab.github.io/aadarsh-junior-college/aadarsh-college-logo.png.png"
+  <img src="./aadarsh-college-logo.webp"
        loading="lazy" decoding="async"
        alt="Aadarsh College Logo"
        class="footer-logo">
@@ -2155,7 +2155,7 @@ color: white;
   <img
     class="astre-seal-logo"
     loading="lazy" decoding="async"
-    src="https://aadarshcollage-lab.github.io/aadarsh-junior-college/aadarsh-college-logo.png.png"
+    src="./aadarsh-college-logo.webp"
     alt="Aadarsh College">
 
 </button>
@@ -2167,7 +2167,7 @@ color: white;
 
     <img
       loading="lazy" decoding="async"
-      src="https://aadarshcollage-lab.github.io/aadarsh-junior-college/aadarsh-college-logo.png.png"
+      src="./aadarsh-college-logo.webp"
       alt="Aadarsh College Logo"
       class="astre-chat-logo">
 
@@ -4089,7 +4089,7 @@ window.addEventListener('resize', function() {
 
       <img
         loading="lazy" decoding="async"
-        src="https://aadarshcollage-lab.github.io/aadarsh-junior-college/aadarsh-college-logo.png.png"
+        src="./aadarsh-college-logo.webp"
         alt="Aadarsh Junior College Logo"
         class="maintenance-logo">
 
@@ -4347,7 +4347,7 @@ header p { color: #E5D6B9 !important; }
 .college-dropdown-menu { background: #fff !important; border-top: 3px solid var(--aad-muted-gold) !important; }
 .college-dropdown-menu a:hover { background: var(--aad-champagne) !important; color: var(--aad-emerald) !important; }
 .mobile-menu-toggle { background: var(--aad-emerald) !important; border-bottom-color: var(--aad-muted-gold) !important; }
-.hero { background-image: linear-gradient(90deg, rgba(8,42,36,.91) 0%, rgba(18,60,53,.72) 48%, rgba(18,60,53,.12) 100%), url('./college-building.png') !important; }
+.hero { background-image: linear-gradient(90deg, rgba(8,42,36,.91) 0%, rgba(18,60,53,.72) 48%, rgba(18,60,53,.12) 100%), url('./college-building.webp') !important; }
 .hero-tag, .hero .btn { background: var(--aad-muted-gold) !important; color: #17231F !important; }
 .hero .btn:hover { background: var(--aad-champagne) !important; color: var(--aad-emerald) !important; }
 .section-title { color: var(--aad-emerald) !important; }
@@ -4876,6 +4876,15 @@ body > header p { font-family:'Montserrat',Arial,sans-serif; }
   }
 }
 
+
+/* Responsive hero asset: use a smaller image on narrow screens. */
+@media (max-width: 600px) {
+  .hero {
+    background-image: linear-gradient(90deg, rgba(8,42,36,.91) 0%, rgba(18,60,53,.72) 48%, rgba(18,60,53,.12) 100%), url('./college-building-mobile.webp') !important;
+    background-position: center center;
+    background-size: cover;
+  }
+}
 </style>
 <script>
 (function(){
