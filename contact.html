@@ -253,6 +253,66 @@ footer p {
     font-size: 10px;
   }
 }
+
+/* Emerald Green & Champagne theme */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+:root {
+  --emerald: #39745D;
+  --deep-emerald: #285844;
+  --champagne: #F7F5EF;
+  --gold: #C6A96B;
+}
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: #34443F;
+  background: var(--champagne);
+}
+header {
+  background: var(--deep-emerald);
+  border-bottom-color: var(--gold);
+}
+header h1, .header-text h1 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+}
+header p, .header-text p { color: #F4F1E8; }
+nav { background: #fff; }
+nav a {
+  color: var(--emerald);
+  font-family: 'Montserrat', sans-serif;
+}
+nav a:hover { color: #9A8057; }
+.hero {
+  background: linear-gradient(120deg, #39745D, #6B9B7D);
+}
+.hero h2, .section-title, .contact-card h3, footer p:first-child {
+  font-family: 'Cinzel', serif;
+}
+.hero p { color: #E8D9B8; }
+.section-title { color: var(--emerald); }
+.gold-line { background: var(--gold); }
+.contact-card {
+  border-top-color: var(--gold);
+  box-shadow: 0 5px 20px #0B2D2812;
+}
+.contact-card h3 { color: var(--emerald); }
+.contact-card a { color: var(--emerald); }
+.contact-card a:hover { color: #9A8057; }
+.map-box { box-shadow: 0 5px 20px #0B2D2812; }
+.map-link {
+  background: var(--emerald);
+  color: white !important;
+}
+.map-link:hover {
+  background: var(--gold);
+  color: var(--deep-emerald) !important;
+}
+footer {
+  background: var(--deep-emerald);
+  border-top-color: var(--gold);
+}
+
 </style>
 </head>
 
