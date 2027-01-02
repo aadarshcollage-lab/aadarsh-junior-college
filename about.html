@@ -7,6 +7,10 @@
       href="aadarsh-college-logo.png.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 
 
 <title>About Aadarsh Junior College | Srikakulam, Andhra Pradesh</title>
@@ -238,6 +242,145 @@ footer p {
     font-size: 10px;
   }
 }
+
+
+/* AADARSH JUNIOR COLLEGE — EMERALD GREEN & CHAMPAGNE THEME */
+:root {
+  --aad-emerald: #123C35;
+  --aad-emerald-deep: #0B2D28;
+  --aad-champagne: #F4F1E8;
+  --aad-gold: #B8A078;
+  --aad-text: #46534D;
+}
+
+body {
+  font-family: 'Montserrat', Arial, sans-serif !important;
+  color: #252B29 !important;
+  background: #FBFCFA !important;
+}
+
+header {
+  background: linear-gradient(110deg, var(--aad-emerald-deep), var(--aad-emerald)) !important;
+  color: #fff !important;
+  border-bottom: 4px solid var(--aad-gold) !important;
+}
+
+header h1,
+.hero h2,
+.section-title,
+.info-card h3 {
+  font-family: 'Cinzel', Georgia, serif !important;
+}
+
+header h1 {
+  color: #F4E8C9 !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.2px;
+}
+
+header p {
+  font-family: 'Montserrat', Arial, sans-serif !important;
+  color: #E5D6B9 !important;
+}
+
+nav,
+.about-navigation {
+  background: var(--aad-champagne) !important;
+  border-bottom: 2px solid var(--aad-gold) !important;
+}
+
+nav a,
+.about-navigation a {
+  color: var(--aad-emerald) !important;
+  font-family: 'Montserrat', Arial, sans-serif !important;
+  font-weight: 700 !important;
+  transition: color .25s ease;
+}
+
+nav a:hover,
+.about-navigation a:hover {
+  color: #987B4F !important;
+}
+
+.hero {
+  background: linear-gradient(120deg, var(--aad-emerald-deep), var(--aad-emerald)) !important;
+  color: #fff !important;
+}
+
+.hero h2 {
+  color: #fff !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  color: #E5D6B9 !important;
+  font-family: 'Montserrat', Arial, sans-serif !important;
+}
+
+.section-title {
+  color: var(--aad-emerald) !important;
+  font-weight: 700 !important;
+}
+
+.gold-line {
+  background: var(--aad-gold) !important;
+}
+
+.about-text {
+  color: var(--aad-text) !important;
+  font-family: 'Montserrat', Arial, sans-serif !important;
+}
+
+.info-card {
+  background: #fff !important;
+  border-top: 4px solid var(--aad-gold) !important;
+  box-shadow: 0 7px 24px rgba(18, 60, 53, .08) !important;
+  border-radius: 12px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(18, 60, 53, .13) !important;
+}
+
+.info-card h3 {
+  color: var(--aad-emerald) !important;
+  font-weight: 700 !important;
+}
+
+.info-card p {
+  color: #59665F !important;
+  font-family: 'Montserrat', Arial, sans-serif !important;
+}
+
+.back-home-btn {
+  background: var(--aad-emerald) !important;
+  color: #fff !important;
+  font-family: 'Montserrat', Arial, sans-serif !important;
+}
+
+.back-home-btn:hover {
+  background: var(--aad-gold) !important;
+  color: var(--aad-emerald-deep) !important;
+}
+
+footer {
+  background: linear-gradient(110deg, var(--aad-emerald-deep), var(--aad-emerald)) !important;
+  color: #fff !important;
+  border-top: 4px solid var(--aad-gold) !important;
+  font-family: 'Montserrat', Arial, sans-serif !important;
+}
+
+@media (max-width: 650px) {
+  header h1 { letter-spacing: .5px; }
+  .hero { padding: 68px 18px !important; }
+  .hero h2 { line-height: 1.25; }
+  .container { padding: 42px 18px !important; }
+  .info-card { padding: 25px !important; }
+}
+
 </style>
 </head>
 
