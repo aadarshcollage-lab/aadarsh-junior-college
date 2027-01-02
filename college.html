@@ -1553,11 +1553,81 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 
-<section class="admission" id="admissions">
-  <h2 class="section-title">ADMISSIONS OPEN</h2>
-  <p>Take the first step towards your bright future.</p>
-  <a href="tel:7305016139" class="btn">CONTACT FOR ADMISSIONS</a>
+<!-- ===== AADARSH PREMIUM ADMISSIONS 2027–28 ===== -->
+<section class="admission aad-admissions-premium" id="admissions">
+  <div class="aad-admissions-shell">
+
+    <div class="aad-admissions-intro">
+      <span class="aad-admissions-kicker">
+        <span class="aad-admissions-kicker-dot"></span>
+        ADMISSIONS • ACADEMIC YEAR 2027–28
+      </span>
+
+      <h2>Shape Your Future<br><span>With Aadarsh.</span></h2>
+
+      <p class="aad-admissions-lead">
+        Applications are invited for Intermediate M.P.C and Bi.P.C
+        at Aadarsh Junior College, Srikakulam.
+      </p>
+
+      <div class="aad-admissions-course-row" aria-label="Available courses">
+        <span><b>M.P.C</b> Mathematics • Physics • Chemistry</span>
+        <span><b>Bi.P.C</b> Biology • Physics • Chemistry</span>
+      </div>
+
+      <div class="aad-admissions-actions">
+        <button type="button" class="aad-admissions-primary" onclick="openCollegeAdmission()">
+          APPLY FOR ADMISSION <span aria-hidden="true">→</span>
+        </button>
+        <a class="aad-admissions-secondary" href="tel:7305016139">
+          <span aria-hidden="true">☎</span> CALL ADMISSIONS
+        </a>
+        <a class="aad-admissions-whatsapp" href="https://wa.me/917305016139"
+           target="_blank" rel="noopener noreferrer">
+          WHATSAPP ENQUIRY
+        </a>
+      </div>
+
+      <p class="aad-admissions-note">
+        Need assistance? Speak with the college admissions team.
+      </p>
+    </div>
+
+    <aside class="aad-admissions-panel" aria-label="Admission information">
+      <div class="aad-admissions-panel-top">
+        <span class="aad-admissions-panel-label">NOW OPEN</span>
+        <span class="aad-admissions-panel-year">2027–28</span>
+      </div>
+
+      <div class="aad-admissions-panel-rule"></div>
+
+      <p class="aad-admissions-panel-heading">Choose your<br>pathway.</p>
+
+      <div class="aad-admissions-program">
+        <span class="aad-admissions-program-mark">01</span>
+        <div>
+          <strong>Mathematics • Physics • Chemistry</strong>
+          <span>Intermediate M.P.C</span>
+        </div>
+      </div>
+
+      <div class="aad-admissions-program">
+        <span class="aad-admissions-program-mark">02</span>
+        <div>
+          <strong>Biology • Physics • Chemistry</strong>
+          <span>Intermediate Bi.P.C</span>
+        </div>
+      </div>
+
+      <div class="aad-admissions-panel-footer">
+        <span class="aad-admissions-seal" aria-hidden="true">A</span>
+        <span> AADARSH JUNIOR COLLEGE<br><small>QUALITY EDUCATION • BRIGHT FUTURE</small></span>
+      </div>
+    </aside>
+
+  </div>
 </section>
+<!-- ===== END AADARSH PREMIUM ADMISSIONS ===== -->
 
 <section class="contact" id="contact">
   <h2 class="section-title">CONTACT US</h2>
@@ -4894,6 +4964,266 @@ body > header p { font-family:'Montserrat',Arial,sans-serif; }
     background-size: cover;
   }
 }
+
+/* ===== AADARSH PREMIUM ADMISSIONS 2027–28 ===== */
+.aad-admissions-premium {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(58px, 7vw, 94px) 7% !important;
+  text-align: left !important;
+  color: #f8f7f1 !important;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(217,189,120,.16), transparent 28%),
+    linear-gradient(125deg, #032f27 0%, #075541 55%, #0b6049 100%) !important;
+}
+.aad-admissions-premium::before,
+.aad-admissions-premium::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(225,205,157,.16);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.aad-admissions-premium::before {
+  width: 420px; height: 420px; right: -170px; top: -220px;
+}
+.aad-admissions-premium::after {
+  width: 300px; height: 300px; right: -110px; bottom: -210px;
+}
+.aad-admissions-shell {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(285px, .75fr);
+  align-items: center;
+  gap: clamp(34px, 6vw, 82px);
+}
+.aad-admissions-intro { min-width: 0; }
+.aad-admissions-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border: 1px solid rgba(231,215,177,.42);
+  border-radius: 3px;
+  color: #ead9ad;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.aad-admissions-kicker-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #e1c17a;
+  box-shadow: 0 0 0 4px rgba(225,193,122,.13);
+}
+.aad-admissions-intro h2 {
+  margin: 24px 0 17px;
+  color: #fff !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 5.1vw, 64px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.8px;
+}
+.aad-admissions-intro h2 span { color: #e4ca91; }
+.aad-admissions-lead {
+  max-width: 620px;
+  color: rgba(255,255,255,.86) !important;
+  font-size: clamp(15px, 1.4vw, 17px) !important;
+  line-height: 1.8 !important;
+}
+.aad-admissions-course-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0 28px;
+}
+.aad-admissions-course-row > span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid rgba(232,218,185,.26);
+  border-radius: 4px;
+  background: rgba(255,255,255,.07);
+  color: rgba(255,255,255,.85);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.aad-admissions-course-row b {
+  color: #f0d79f;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+.aad-admissions-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+}
+.aad-admissions-actions a,
+.aad-admissions-actions button {
+  min-height: 48px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 4px;
+  font: 800 11px/1.2 Arial, sans-serif;
+  letter-spacing: .65px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.aad-admissions-primary {
+  border: 1px solid #e7d19c;
+  background: linear-gradient(135deg, #e8d4a4, #d3b875);
+  color: #073d32;
+  box-shadow: 0 8px 22px rgba(0,0,0,.16);
+}
+.aad-admissions-primary span { font-size: 17px; }
+.aad-admissions-secondary {
+  border: 1px solid rgba(242,235,216,.65);
+  background: transparent;
+  color: #fff;
+}
+.aad-admissions-whatsapp {
+  border: 1px solid rgba(242,235,216,.28);
+  background: rgba(255,255,255,.08);
+  color: #f4e5bf;
+}
+.aad-admissions-actions a:hover,
+.aad-admissions-actions button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.2);
+}
+.aad-admissions-primary:hover { background: #fff; color: #073d32; }
+.aad-admissions-secondary:hover,
+.aad-admissions-whatsapp:hover { background: #fff; color: #075541; }
+.aad-admissions-note {
+  margin-top: 17px;
+  color: rgba(255,255,255,.65) !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+.aad-admissions-panel {
+  position: relative;
+  padding: 28px 27px 22px;
+  border: 1px solid rgba(229,210,166,.58);
+  border-radius: 8px;
+  background: linear-gradient(155deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+  box-shadow: 0 22px 55px rgba(0,0,0,.2);
+  backdrop-filter: blur(8px);
+}
+.aad-admissions-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.aad-admissions-panel-label {
+  color: #f1dca8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+.aad-admissions-panel-year {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+}
+.aad-admissions-panel-rule {
+  height: 1px;
+  margin: 18px 0 20px;
+  background: linear-gradient(90deg, #d9bd78, rgba(217,189,120,.08));
+}
+.aad-admissions-panel-heading {
+  margin-bottom: 20px;
+  color: #fff !important;
+  font-family: Georgia, serif;
+  font-size: 27px !important;
+  line-height: 1.2 !important;
+}
+.aad-admissions-program {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255,255,255,.13);
+}
+.aad-admissions-program-mark {
+  flex: 0 0 32px;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(225,201,143,.62);
+  border-radius: 50%;
+  color: #e7d09b;
+  font: 700 10px Arial, sans-serif;
+}
+.aad-admissions-program strong {
+  display: block;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.aad-admissions-program div > span {
+  display: block;
+  margin-top: 4px;
+  color: #e3d2a9;
+  font-size: 11px;
+}
+.aad-admissions-panel-footer {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 15px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255,255,255,.16);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  line-height: 1.6;
+}
+.aad-admissions-seal {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border: 1px solid #ddc58e;
+  border-radius: 50%;
+  color: #e8d3a0;
+  font: 700 19px Georgia, serif;
+}
+.aad-admissions-panel-footer small {
+  color: #e1c990;
+  font-size: 8px;
+  letter-spacing: .8px;
+}
+@media (max-width: 760px) {
+  .aad-admissions-premium { padding: 56px 6% !important; }
+  .aad-admissions-shell { grid-template-columns: 1fr; gap: 30px; }
+  .aad-admissions-intro h2 { font-size: clamp(37px, 10vw, 52px); }
+  .aad-admissions-panel { max-width: 520px; }
+}
+@media (max-width: 480px) {
+  .aad-admissions-actions { align-items: stretch; flex-direction: column; }
+  .aad-admissions-actions a,
+  .aad-admissions-actions button { width: 100%; }
+  .aad-admissions-course-row { flex-direction: column; }
+  .aad-admissions-course-row > span { align-items: flex-start; }
+  .aad-admissions-panel { padding: 23px 19px 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aad-admissions-actions a,
+  .aad-admissions-actions button { transition: none; }
+}
+/* ===== END AADARSH PREMIUM ADMISSIONS ===== */
+
 </style>
 <script>
 (function(){
